@@ -106,6 +106,12 @@ export default function Profile() {
     <AppLayout>
       <h2 className={styles.heading}>Mi perfil</h2>
 
+      {user?.must_change_password && (
+        <p className={styles.tempBanner}>
+          Tu contraseña es temporal: elige una nueva para continuar.
+        </p>
+      )}
+
       <div className={styles.columns}>
         {/* Nombre */}
         <section className={styles.card}>
@@ -137,7 +143,7 @@ export default function Profile() {
           <h3 className={styles.sectionTitle}>Cambiar contraseña</h3>
           <form onSubmit={savePassword} className={styles.form}>
             <label className={styles.label}>
-              Contraseña actual
+              Contraseña actual{user?.must_change_password && ' (la contraseña temporal que te dieron)'}
               <input
                 className={styles.input}
                 type="password"

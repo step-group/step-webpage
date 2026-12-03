@@ -46,6 +46,7 @@ export const api = {
     setStatus:    (id, status) => request(`/admin/users/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
     setRole:      (id, role)   => request(`/admin/users/${id}/role`,   { method: 'PATCH', body: JSON.stringify({ role }) }),
     userActivity: (id)         => request(`/admin/users/${id}/activity`),
+    resetPassword: (id)        => request(`/admin/users/${id}/reset-password`, { method: 'POST', body: JSON.stringify({}) }),
   },
 
 

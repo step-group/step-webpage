@@ -61,6 +61,9 @@ export default function Login() {
           <p className={styles.footer}>
             ¿No tienes acceso? <Link to="/app/register">Solicitar acceso</Link>
           </p>
+          <p className={styles.footer}>
+            ¿Olvidaste tu contraseña? Pide a un administrador que la restablezca.
+          </p>
         </div>
       </div>
     </div>

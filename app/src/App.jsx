@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login            from './pages/Login';
 import Register         from './pages/Register';
@@ -22,8 +22,11 @@ import EquipmentPage      from './pages/equipment/EquipmentPage';
 // anywhere else sends them to the equipment calendar.
 function PrivateRoute({ children, allowExternal = false }) {
   const { user, loading } = useAuth();
+  const { pathname } = useLocation();
   if (loading) return <div style={{ padding: '2rem', textAlign: 'center' }}>Cargando...</div>;
   if (!user) return <Navigate to="/app/login" replace />;
+  // After an admin reset, the only page available is Perfil, to choose a new password.
+  if (user.must_change_password && pathname !== '/app/profile') return <Navigate to="/app/profile" replace />;
   if (user.role === 'external' && !allowExternal) return <Navigate to="/app/equipment" replace />;
   return children;
 }
@@ -32,6 +35,7 @@ function AdminRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) return null;
   if (!user) return <Navigate to="/app/login" replace />;
+  if (user.must_change_password) return <Navigate to="/app/profile" replace />;
   if (user.role !== 'admin') return <Navigate to="/app/dashboard" replace />;
   return children;
 }

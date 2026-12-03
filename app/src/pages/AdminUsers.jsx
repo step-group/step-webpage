@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import AppLayout from '../layouts/AppLayout';
 import ConfirmModal from '../components/ConfirmModal';
+import { useAuth } from '../context/AuthContext';
 import styles from './AdminUsers.module.css';
 
 const STATUS_LABEL = { pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado' };
@@ -15,6 +16,19 @@ export default function AdminUsers() {
   const [error, setError]         = useState('');
   const [rowError, setRowError]   = useState('');
   const [pendingRole, setPendingRole] = useState(null); // { userId, userName, newRole }
+  const { user: me } = useAuth();
+  const [resetTarget, setResetTarget] = useState(null); // { id, name } waiting for confirmation
+  const [tempResult, setTempResult]   = useState(null); // { name, password } shown once
+  const [copied, setCopied]           = useState(false);
+
+  async function copyTemporary() {
+    try {
+      await navigator.clipboard.writeText(tempResult.password);
+      setCopied(true);
+    } catch {
+      setCopied(false); // the password stays on screen to copy by hand
+    }
+  }
 
   useEffect(() => {
     api.admin.users()
@@ -92,6 +106,11 @@ export default function AdminUsers() {
                     <Link to={`/app/admin/users/${u.id}`} className={styles.btnView}>
                       Ver actividad
                     </Link>
+                    {u.id !== me?.id && (
+                      <button className={styles.btnView} onClick={() => setResetTarget({ id: u.id, name: u.name })}>
+                        Restablecer contraseña
+                      </button>
+                    )}
                     {u.status !== 'approved' && (
                       <button className={styles.btnApprove} onClick={() => updateStatus(u.id, 'approved')}>
                         Aprobar
@@ -117,6 +136,36 @@ export default function AdminUsers() {
           onConfirm={confirmRoleChange}
           onCancel={() => setPendingRole(null)}
         />
+      )}
+      {resetTarget && (
+        <ConfirmModal
+          message={`¿Restablecer la contraseña de ${resetTarget.name}? Se generará una contraseña temporal y tendrá que cambiarla al entrar.`}
+          confirmLabel="Restablecer"
+          danger
+          onCancel={() => setResetTarget(null)}
+          onConfirm={async () => {
+            const result = await api.admin.resetPassword(resetTarget.id); // errors show inside the dialog
+            setCopied(false);
+            setTempResult({ name: resetTarget.name, password: result.temporary_password });
+            setResetTarget(null);
+          }}
+        />
+      )}
+
+      {tempResult && (
+        <div className={styles.tempOverlay} onClick={() => setTempResult(null)}>
+          <div className={styles.tempBox} onClick={e => e.stopPropagation()}>
+            <h3 className={styles.tempTitle}>Contraseña temporal de {tempResult.name}</h3>
+            <code className={styles.tempCode}>{tempResult.password}</code>
+            <p className={styles.tempNote}>
+              Se muestra una sola vez. Envíasela por WhatsApp; deberá cambiarla al iniciar sesión.
+            </p>
+            <div className={styles.tempActions}>
+              <button className={styles.btnView} onClick={copyTemporary}>{copied ? 'Copiada' : 'Copiar'}</button>
+              <button className={styles.btnApprove} onClick={() => setTempResult(null)}>Listo</button>
+            </div>
+          </div>
+        </div>
       )}
     </AppLayout>
   );

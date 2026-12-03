@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Home, FlaskConical, FileText, Package, BookOpen, CalendarDays, Users, LogOut, Settings } from 'lucide-react';
+import { Home, FlaskConical, FileText, Package, BookOpen, CalendarDays, UserCircle, Users, LogOut, Settings } from 'lucide-react';
 import { api } from '../api/client';
 import styles from './AppLayout.module.css';
 
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/app/resources',     label: 'Inventario',    Icon: Package },
   { to: '/app/publications',  label: 'Publicaciones', Icon: BookOpen },
   { to: '/app/equipment',     label: 'Equipos',       Icon: CalendarDays },
+  { to: '/app/profile',       label: 'Perfil',        Icon: UserCircle },
 ];
 
 function Initials({ name }) {
@@ -36,7 +37,9 @@ export default function AppLayout({ children }) {
 
   // People from outside the lab only get the equipment calendar.
   const isExternal = user?.role === 'external';
-  const navItems = isExternal ? NAV.filter(item => item.to === '/app/equipment') : NAV;
+  const navItems = isExternal
+    ? NAV.filter(item => item.to === '/app/equipment' || item.to === '/app/profile')
+    : NAV;
 
   function isActive(to) {
     if (to === '/app/dashboard') return location.pathname === to;
