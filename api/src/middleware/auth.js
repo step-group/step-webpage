@@ -21,8 +21,22 @@ async function requireAuth(req, res, next) {
   }
 
   try {
-    const { rows } = await pool.query('SELECT role FROM users WHERE id = $1', [payload.id]);
+    const { rows } = await pool.query('SELECT role, must_change_password FROM users WHERE id = $1', [payload.id]);
     if (!rows[0]) return res.status(401).json({ error: 'La cuenta ya no existe' });
+
+    // After an admin reset, the only things allowed are reading "me" and changing the password.
+    if (rows[0].must_change_password) {
+      const path = req.baseUrl + req.path;
+      const allowed = (req.method === 'GET' && path === '/api/auth/me')
+                   || (req.method === 'PATCH' && path === '/api/auth/profile');
+      if (!allowed) {
+        return res.status(403).json({
+          error: 'Debes cambiar tu contraseña temporal antes de continuar',
+          code: 'PASSWORD_CHANGE_REQUIRED',
+        });
+      }
+    }
+
     req.user = { ...payload, role: rows[0].role };
     next();
   } catch (err) {

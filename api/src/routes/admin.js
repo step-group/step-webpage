@@ -1,8 +1,19 @@
 const express = require('express');
+const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const pool = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
+
+// No look-alike characters (0 O 1 l I) so a password read over WhatsApp is easy to type.
+const TEMP_PASSWORD_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+
+function generateTemporaryPassword(length = 12) {
+  let out = '';
+  for (let i = 0; i < length; i++) out += TEMP_PASSWORD_ALPHABET[crypto.randomInt(TEMP_PASSWORD_ALPHABET.length)];
+  return out;
+}
 
 // GET /api/admin/pending-count — número de solicitudes pendientes
 router.get('/pending-count', requireAdmin, async (req, res) => {
@@ -69,6 +80,30 @@ router.patch('/users/:id/role', requireAdmin, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Error al actualizar rol' });
+  }
+});
+
+// POST /api/admin/users/:id/reset-password — temporary password; the user must change it at next login.
+// The temporary password is returned once and only its hash is stored.
+router.post('/users/:id/reset-password', requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(404).json({ error: 'Usuario no encontrado' });
+  if (id === req.user.id) {
+    return res.status(400).json({ error: 'Para cambiar tu propia contraseña usa tu perfil' });
+  }
+
+  try {
+    const temporary = generateTemporaryPassword();
+    const hash = await bcrypt.hash(temporary, 12);
+    const result = await pool.query(
+      'UPDATE users SET password_hash = $1, must_change_password = TRUE WHERE id = $2 RETURNING id',
+      [hash, id]
+    );
+    if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json({ temporary_password: temporary });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error al restablecer la contraseña' });
   }
 });
 

@@ -49,7 +49,7 @@ router.post('/login', async (req, res) => {
 
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, password_hash FROM users WHERE email = $1',
+      'SELECT id, email, name, role, status, password_hash, must_change_password FROM users WHERE email = $1',
       [email]
     );
 
@@ -77,7 +77,10 @@ router.post('/login', async (req, res) => {
 
     res.json({
       token,
-      user: { id: user.id, email: user.email, name: user.name, role: user.role },
+      user: {
+        id: user.id, email: user.email, name: user.name, role: user.role,
+        must_change_password: user.must_change_password,
+      },
     });
   } catch (err) {
     console.error(err);
@@ -115,15 +118,19 @@ router.patch('/profile', requireAuth, async (req, res) => {
       if (new_password.length < 8) {
         return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 8 caracteres' });
       }
+      if (new_password === current_password) {
+        return res.status(400).json({ error: 'La nueva contraseña debe ser distinta de la actual' });
+      }
       const hash = await bcrypt.hash(new_password, 12);
       updates.push(`password_hash = $${idx++}`);
       values.push(hash);
+      updates.push('must_change_password = FALSE'); // choosing a new password ends a temporary one
     }
 
     if (!updates.length) return res.status(400).json({ error: 'Sin cambios para guardar' });
 
     const updated = await pool.query(
-      `UPDATE users SET ${updates.join(', ')} WHERE id = $${idx} RETURNING id, email, name, role`,
+      `UPDATE users SET ${updates.join(', ')} WHERE id = $${idx} RETURNING id, email, name, role, must_change_password`,
       [...values, req.user.id]
     );
 
@@ -187,7 +194,7 @@ router.get('/activity', requireAuth, async (req, res) => {
 router.get('/me', requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, created_at FROM users WHERE id = $1',
+      'SELECT id, email, name, role, status, created_at, must_change_password FROM users WHERE id = $1',
       [req.user.id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
