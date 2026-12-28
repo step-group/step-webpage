@@ -1,6 +1,6 @@
 const express = require('express');
 const pool = require('../db');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -48,67 +48,117 @@ router.post('/', requireAuth, async (req, res) => {
   }
 });
 
-// ── WOS SEARCH ────────────────────────────────────────────────────────────────
-const WOS_AUTHORS = [
-  'Canales, Roberto',
-  'Gajardo-Parra, Nicolas',
-  'Cea-Klapp, Esteban',
-];
+// ── SCOPUS SEARCH ─────────────────────────────────────────────────────────────
+// Scopus finds the papers; Crossref (free, no key) supplies the full author list, because the
+// Scopus STANDARD view only returns the first author.
+const SCOPUS_QUERY = [
+  'AU-ID(57206894689)',                              // Gajardo-Parra, Nicolás
+  'AU-ID(56619042400)',                              // Canales, Roberto
+  '(AUTHLASTNAME(Cea-Klapp) AND AUTHFIRST(E))',      // Cea-Klapp, Esteban
+].join(' OR ');
+const SCOPUS_FIELDS = 'dc:identifier,dc:title,dc:creator,prism:publicationName,prism:coverDate,prism:doi';
+const SCOPUS_PAGE = 25;
 
-router.get('/wos', requireAuth, async (req, res) => {
-  const apiKey = process.env.WOS_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'WOS_API_KEY no configurada en el servidor' });
+async function scopusSearchAll(apiKey) {
+  const entries = [];
+  for (let start = 0; start < 1000; start += SCOPUS_PAGE) {
+    const params = new URLSearchParams({
+      query: SCOPUS_QUERY, field: SCOPUS_FIELDS, sort: '-coverDate',
+      count: String(SCOPUS_PAGE), start: String(start),
+    });
+    const r = await fetch(`https://api.elsevier.com/content/search/scopus?${params}`, {
+      headers: { 'X-ELS-APIKey': apiKey, Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok) throw new Error(`Scopus respondió ${r.status}`);
+    const sr = (await r.json())['search-results'] || {};
+    const page = (sr.entry || []).filter(e => !e.error);
+    entries.push(...page);
+    if (page.length < SCOPUS_PAGE || entries.length >= Number(sr['opensearch:totalResults'] || 0)) break;
+  }
+  return entries;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function crossrefAuthors(doi) {
+  try {
+    let r;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
+        headers: { 'User-Agent': 'STEP-intranet/1.0 (https://step-group.github.io/step-webpage/)' },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (r.status !== 429) break;        // rate-limited: back off and retry
+      await sleep(1000 * (attempt + 1));
+    }
+    if (!r.ok) return null;
+    const { message } = await r.json();
+    const names = (message.author || [])
+      .map(a => a.family ? (a.given ? `${a.family}, ${a.given}` : a.family) : a.name)
+      .filter(Boolean);
+    return names.length ? names.join('; ') : null;
+  } catch {
+    return null;
+  }
+}
+
+// Runs fn over items with at most `limit` requests in flight.
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await fn(items[i]); }
+  }));
+  return out;
+}
+
+router.get('/scopus', requireAuth, async (req, res) => {
+  const apiKey = process.env.SCOPUS_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: 'SCOPUS_API_KEY no configurada en el servidor' });
 
   try {
-    const responses = await Promise.all(WOS_AUTHORS.map(author => {
-      const q = encodeURIComponent(`AU=${author}`);
-      return fetch(
-        `https://api.clarivate.com/apis/wos-starter/v1/documents?q=${q}&limit=50&db=WOS`,
-        { headers: { 'X-ApiKey': apiKey } }
-      ).then(r => {
-        if (!r.ok) throw new Error(`WOS ${r.status} para autor "${author}"`);
-        return r.json();
-      });
-    }));
-
-    // Deduplicate by UID
     const seen = new Set();
-    const hits = responses.flatMap(r => r.hits || []).filter(h => {
-      if (seen.has(h.uid)) return false;
-      seen.add(h.uid);
-      return true;
-    });
+    const hits = (await scopusSearchAll(apiKey))
+      .filter(e => { const id = e['dc:identifier']; if (!id || seen.has(id)) return false; seen.add(id); return true; })
+      .map(e => ({
+        uid:     e['dc:identifier'],
+        title:   e['dc:title'] || '(sin título)',
+        authors: e['dc:creator'] ? `${e['dc:creator']} et al.` : '',
+        journal: e['prism:publicationName'] || '',
+        year:    e['prism:coverDate'] ? Number(e['prism:coverDate'].slice(0, 4)) : null,
+        doi:     e['prism:doi'] || '',
+      }));
 
-    // Check which DOIs already exist
-    const dois = hits.map(h => h.identifiers?.doi).filter(Boolean);
-    const existingRows = dois.length
-      ? (await pool.query('SELECT doi FROM publications WHERE doi = ANY($1)', [dois])).rows
-      : [];
-    const existingDois = new Set(existingRows.map(r => r.doi));
+    // DOIs are case-insensitive, so compare in lower case.
+    const dois = hits.map(h => h.doi.toLowerCase()).filter(Boolean);
+    const existing = dois.length
+      ? new Set((await pool.query(
+          "SELECT lower(doi) AS doi FROM publications WHERE doi <> '' AND lower(doi) = ANY($1)", [dois]
+        )).rows.map(r => r.doi))
+      : new Set();
+    hits.forEach(h => { h.already_imported = !!h.doi && existing.has(h.doi.toLowerCase()); });
 
-    res.json(hits.map(h => ({
-      uid:              h.uid,
-      title:            h.title || '(sin título)',
-      authors:          (h.names?.authors || []).map(a => a.displayName).join('; '),
-      journal:          h.source?.sourceTitle || '',
-      year:             h.source?.publishYear || null,
-      doi:              h.identifiers?.doi || '',
-      already_imported: existingDois.has(h.identifiers?.doi),
-    })).sort((a, b) => (b.year || 0) - (a.year || 0)));
+    // Full author lists only for papers that can still be imported.
+    const pending = hits.filter(h => h.doi && !h.already_imported);
+    const authors = await mapLimit(pending, 3, h => crossrefAuthors(h.doi));
+    pending.forEach((h, i) => { if (authors[i]) h.authors = authors[i]; });
+
+    res.json(hits.sort((a, b) => (b.year || 0) - (a.year || 0)));
   } catch (err) {
     console.error(err);
     res.status(502).json({ error: err.message });
   }
 });
 
-// ── WOS IMPORT ────────────────────────────────────────────────────────────────
-router.post('/wos-import', requireAuth, async (req, res) => {
+// ── IMPORT ────────────────────────────────────────────────────────────────────
+router.post('/import', requireAuth, async (req, res) => {
   const { title, authors, journal, year, doi } = req.body;
   if (!title) return res.status(400).json({ error: 'Título requerido' });
 
   try {
     if (doi) {
-      const dup = await pool.query('SELECT id FROM publications WHERE doi = $1', [doi]);
+      const dup = await pool.query('SELECT id FROM publications WHERE lower(doi) = lower($1)', [doi]);
       if (dup.rows[0]) return res.status(409).json({ error: 'Ya existe una publicación con este DOI', id: dup.rows[0].id });
     }
     const result = await pool.query(
@@ -177,7 +227,7 @@ router.patch('/:id', requireAuth, async (req, res) => {
 });
 
 // ── DELETE ────────────────────────────────────────────────────────────────────
-router.delete('/:id', requireAuth, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     await pool.query('DELETE FROM publications WHERE id = $1', [req.params.id]);
     res.status(204).end();

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
-import styles from './WosImportModal.module.css';
+import styles from './ScopusImportModal.module.css';
 
-export default function WosImportModal({ onClose, onImported }) {
+export default function ScopusImportModal({ onClose, onImported }) {
   const [hits, setHits]         = useState([]);
   const [loading, setLoading]   = useState(true);
   const [error, setError]       = useState('');
@@ -11,7 +11,7 @@ export default function WosImportModal({ onClose, onImported }) {
   const [results, setResults]   = useState([]);
 
   useEffect(() => {
-    api.publications.wosSearch()
+    api.publications.scopusSearch()
       .then(data => { setHits(data); })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
@@ -40,7 +40,7 @@ export default function WosImportModal({ onClose, onImported }) {
     const res = [];
     for (const h of toImport) {
       try {
-        const pub = await api.publications.wosImport({
+        const pub = await api.publications.importOne({
           title: h.title, authors: h.authors,
           journal: h.journal, year: h.year, doi: h.doi,
         });
@@ -64,18 +64,18 @@ export default function WosImportModal({ onClose, onImported }) {
       <div className={styles.modal}>
         <div className={styles.modalHeader}>
           <div>
-            <h3 className={styles.modalTitle}>Importar desde Web of Science</h3>
-            <p className={styles.modalSub}>Canales, Roberto · Gajardo-Parra, Nicolas · Cea-Klapp, Esteban</p>
+            <h3 className={styles.modalTitle}>Importar desde Scopus</h3>
+            <p className={styles.modalSub}>Gajardo-Parra, Nicolás · Canales, Roberto · Cea-Klapp, Esteban</p>
           </div>
           <button className={styles.closeBtn} onClick={onClose}>✕</button>
         </div>
 
-        {loading && <p className={styles.muted}>Consultando WOS...</p>}
+        {loading && <p className={styles.muted}>Consultando Scopus… (puede tardar unos segundos)</p>}
         {error   && (
           <div className={styles.errorBox}>
             <strong>Error:</strong> {error}
             {error.includes('API_KEY') && (
-              <p className={styles.errorHint}>Agrega <code>WOS_API_KEY=tu_clave</code> al archivo <code>.env</code> de la API y reinicia el servidor.</p>
+              <p className={styles.errorHint}>Agrega <code>SCOPUS_API_KEY</code> en las variables de entorno de la API (Render → Environment) o en <code>api/.env</code> en local.</p>
             )}
           </div>
         )}

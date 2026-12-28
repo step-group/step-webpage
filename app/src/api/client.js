@@ -162,7 +162,7 @@ export const api = {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
     },
-    wosSearch:         ()            => request('/publications/wos'),
-    wosImport:         (body)        => request('/publications/wos-import', { method: 'POST', body: JSON.stringify(body) }),
+    scopusSearch:      ()            => request('/publications/scopus'),
+    importOne:         (body)        => request('/publications/import', { method: 'POST', body: JSON.stringify(body) }),
   },
 };

@@ -48,7 +48,7 @@ src/
     experiments/       list, form, detail
     templates/         list, form
     resources/         list, form, container detail, bulk import
-    publications/      list, form, detail, Web of Science import
+    publications/      list, form, detail, Scopus import
     equipment/         one tab per equipment, calendar, reservation modal
   utils/
     pubchem.js         compound lookup by name or CAS

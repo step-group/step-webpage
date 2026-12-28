@@ -1,9 +1,6 @@
-databases:
-  - name: step-db
-    plan: free
-    databaseName: step_db
-    user: step_user
-
+# API only. The database is on Neon (free, no expiry), NOT on Render: Render's free
+# PostgreSQL is deleted 30 days after creation. Values marked sync: false are entered
+# by hand in the Render dashboard (Environment) and never stored in this repository.
 services:
   - type: web
     name: step-api
@@ -12,15 +9,20 @@ services:
     buildCommand: npm install
     # Both scripts are idempotent — safe to run on every deploy
     startCommand: node src/migrate.js && node src/seed.js && node src/index.js
+    healthCheckPath: /health
     plan: free
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: step-db
-          property: connectionString
-      - key: JWT_SECRET
-        generateValue: true
       - key: NODE_ENV
         value: production
-      - key: FRONTEND_URL
-        value: https://step-webpage.netlify.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL        # Neon connection string
+        sync: false
+      - key: FRONTEND_URL        # Netlify site URL, no trailing slash
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SCOPUS_API_KEY
+        sync: false

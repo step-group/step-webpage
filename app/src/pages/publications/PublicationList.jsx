@@ -4,7 +4,7 @@ import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import AppLayout from '../../layouts/AppLayout';
 import ConfirmModal from '../../components/ConfirmModal';
-import WosImportModal from './WosImportModal';
+import ScopusImportModal from './ScopusImportModal';
 import { Trash2 } from 'lucide-react';
 import styles from './Publications.module.css';
 
@@ -16,7 +16,7 @@ export default function PublicationList() {
   const [search, setSearch]   = useState('');
   const [status, setStatus]   = useState('');
   const [sortOrder, setSort]  = useState('desc');
-  const [showWos, setShowWos] = useState(false);
+  const [showImport, setShowImport] = useState(false);
   const [selected, setSelected] = useState(new Set());
   const [pendingDelete, setPendingDelete] = useState(null); // { ids, label }
   const [error, setError] = useState('');
@@ -61,16 +61,16 @@ export default function PublicationList() {
       <div className={styles.pageHeader}>
         <h2>Publicaciones</h2>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <button className={styles.btnSecondary} onClick={() => setShowWos(true)}>
-            Importar WOS
+          <button className={styles.btnSecondary} onClick={() => setShowImport(true)}>
+            Importar desde Scopus
           </button>
           <Link to="/app/publications/new" className={styles.btnPrimary}>+ Nueva</Link>
         </div>
       </div>
 
-      {showWos && (
-        <WosImportModal
-          onClose={() => setShowWos(false)}
+      {showImport && (
+        <ScopusImportModal
+          onClose={() => setShowImport(false)}
           onImported={() => api.publications.list({}).then(setPubs)}
         />
       )}

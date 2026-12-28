@@ -2,10 +2,15 @@ require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const pool = require('./db');
 
+// In production the admin credentials come only from the environment (ADMIN_EMAIL, ADMIN_PASSWORD,
+// optional ADMIN_NAME), so they never appear in the repository. The fallbacks below are for local
+// development only. The password is set when the account is first created; later deploys never
+// overwrite it, so a password changed from the intranet stays changed.
+const IS_PROD = process.env.NODE_ENV === 'production';
 const ADMIN = {
-  name:     'Maria Luisa',
-  email:    'admin@step-lab.com',
-  password: 'CambiaEsto123!',
+  name:     process.env.ADMIN_NAME     || 'Administrador STEP',
+  email:    process.env.ADMIN_EMAIL    || (IS_PROD ? null : 'admin@step-lab.com'),
+  password: process.env.ADMIN_PASSWORD || (IS_PROD ? null : 'CambiaEsto123!'),
   role:     'admin',
   status:   'approved',
 };
@@ -111,15 +116,19 @@ async function seedZone(zoneId, zoneName, containers, adminId) {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function seed() {
+  if (!ADMIN.email || !ADMIN.password) {
+    console.error('Seed aborted: ADMIN_EMAIL and ADMIN_PASSWORD must be set in production.');
+    process.exit(1);
+  }
   const hash = await bcrypt.hash(ADMIN.password, 12);
   const { rows: [admin] } = await pool.query(`
     INSERT INTO users (name, email, password_hash, role, status)
     VALUES ($1, $2, $3, $4, $5)
-    ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name
+    ON CONFLICT (email) DO UPDATE SET email = EXCLUDED.email   -- no-op: keeps name and password edited in the app
     RETURNING id
   `, [ADMIN.name, ADMIN.email, hash, ADMIN.role, ADMIN.status]);
 
-  console.log(`Admin: ${ADMIN.email} / ${ADMIN.password}`);
+  console.log(`Admin: ${ADMIN.email}`);
 
   const zone11 = await resolveZone('Zone 1.1');
   const zone12 = await resolveZone('Zone 1.2');
