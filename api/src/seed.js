@@ -1,5 +1,6 @@
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const pool = require('./db');
 
 // In production the admin credentials come only from the environment (ADMIN_EMAIL, ADMIN_PASSWORD,
@@ -115,6 +116,25 @@ async function seedZone(zoneId, zoneName, containers, adminId) {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 
+// Earlier versions of this seed created an administrator whose password is public in the git
+// history. If that account still has that password, lock it: random password, no admin role,
+// status "rejected". The row is kept because inventory records point to it.
+const LEGACY_ADMIN = { email: 'admin@step-lab.com', password: 'CambiaEsto123!' };
+
+async function lockLegacyAdmin() {
+  const { rows: [user] } = await pool.query(
+    'SELECT id, password_hash FROM users WHERE email = $1', [LEGACY_ADMIN.email]);
+  if (!user || !(await bcrypt.compare(LEGACY_ADMIN.password, user.password_hash))) return;
+
+  const isCurrentAdmin = ADMIN.email === LEGACY_ADMIN.email;
+  const password = isCurrentAdmin ? ADMIN.password : crypto.randomBytes(32).toString('hex');
+  await pool.query(
+    'UPDATE users SET password_hash = $2, role = $3, status = $4 WHERE id = $1',
+    [user.id, await bcrypt.hash(password, 12),
+      isCurrentAdmin ? 'admin' : 'member', isCurrentAdmin ? 'approved' : 'rejected']);
+  console.log('Old default admin locked (its password was public).');
+}
+
 async function seed() {
   if (!ADMIN.email || !ADMIN.password) {
     console.error('Seed aborted: ADMIN_EMAIL and ADMIN_PASSWORD must be set in production.');
@@ -129,6 +149,7 @@ async function seed() {
   `, [ADMIN.name, ADMIN.email, hash, ADMIN.role, ADMIN.status]);
 
   console.log(`Admin: ${ADMIN.email}`);
+  if (IS_PROD) await lockLegacyAdmin();
 
   const zone11 = await resolveZone('Zone 1.1');
   const zone12 = await resolveZone('Zone 1.2');
