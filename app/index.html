@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
+    <!-- The old site (step-webpage.netlify.app) still builds from this repository but its API is gone: send visitors to the new one. -->
+    <script>
+      if (location.hostname === 'step-webpage.netlify.app') {
+        location.replace('https://step-intranet.netlify.app' + location.pathname + location.search + location.hash);
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>STEP Lab — App</title>
