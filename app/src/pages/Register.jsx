@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
+import logoWhite from '../assets/step-logo-white.webp';
 import styles from './Auth.module.css';
 
 export default function Register() {
@@ -27,12 +28,11 @@ export default function Register() {
   return (
     <div className={styles.container}>
       <div className={styles.panel}>
-        <div className={styles.panelLogo}>
-          <span className={styles.panelDot} />
-          <span className={styles.panelName}>STEP Lab</span>
+        <img src={logoWhite} alt="STEP" className={styles.panelLogo} width="560" height="207" />
+        <div className={styles.panelText}>
+          <h1 className={styles.panelHeading}>Únete al laboratorio</h1>
+          <p className={styles.panelSub}>Solicita acceso al sistema interno. Un administrador revisará tu solicitud antes de aprobarte.</p>
         </div>
-        <h1 className={styles.panelHeading}>Únete al laboratorio</h1>
-        <p className={styles.panelSub}>Solicita acceso al sistema interno. Un administrador revisará tu solicitud antes de aprobarte.</p>
       </div>
 
       <div className={styles.formPanel}>

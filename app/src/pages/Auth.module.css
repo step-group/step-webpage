@@ -1,47 +1,49 @@
 .container {
+  position: relative;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
+}
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--step-stripe);
+  z-index: 1;
 }
 
 /* Left panel — branding */
 .panel {
-  background: #0f172a;
+  background: var(--step-navy) url('../assets/step-background.webp') right bottom / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 3.5rem;
 }
 
 .panelLogo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 3rem;
+  width: 210px;
+  height: auto;
 }
-.panelDot {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: #3b82f6;
-}
-.panelName {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  letter-spacing: -0.01em;
+.panelText {
+  margin: auto 0;
+  padding-bottom: 12vh;
+  max-width: 30rem;
 }
 .panelHeading {
-  font-size: 1.75rem;
+  font-size: 2.125rem;
   font-weight: 700;
-  color: #f1f5f9;
-  line-height: 1.25;
+  color: #ffffff;
+  line-height: 1.2;
   letter-spacing: -0.025em;
-  margin-bottom: 0.75rem;
+  text-wrap: balance;
+  margin-bottom: 1rem;
 }
 .panelSub {
-  font-size: 0.875rem;
-  color: #475569;
-  line-height: 1.65;
+  font-size: 1rem;
+  color: #c3d6e0;
+  line-height: 1.6;
+  max-width: 26rem;
 }
 
 /* Right panel — form */
@@ -95,7 +97,7 @@
   outline: none;
   transition: border-color 0.15s;
 }
-.form input:focus { border-color: var(--color-primary); }
+.form input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0,115,178,0.16); }
 
 .btn {
   background: var(--color-primary);
@@ -139,8 +141,10 @@
   margin-bottom: 1rem;
 }
 
-@media (max-width: 640px) {
-  .container { grid-template-columns: 1fr; }
-  .panel     { display: none; }
-  .formPanel { padding: 1.5rem; align-items: flex-start; padding-top: 3rem; }
+@media (max-width: 760px) {
+  .container { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .panel     { padding: 2rem 1.5rem 1.75rem; }
+  .panelLogo { width: 140px; }
+  .panelText { display: none; }
+  .formPanel { padding: 2.25rem 1.5rem; align-items: flex-start; }
 }

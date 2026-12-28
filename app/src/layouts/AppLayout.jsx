@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Home, FlaskConical, FileText, Package, BookOpen, CalendarDays, UserCircle, Users, LogOut, Settings } from 'lucide-react';
 import { api } from '../api/client';
+import logoWhite from '../assets/step-logo-white.webp';
+import iconWhite from '../assets/step-icon-white.webp';
 import styles from './AppLayout.module.css';
 
 const NAV = [
@@ -55,8 +57,8 @@ export default function AppLayout({ children }) {
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
         <Link to="/app/dashboard" className={styles.brand}>
-          <span className={styles.brandDot} />
-          STEP Lab
+          <img src={logoWhite} alt="STEP" className={styles.brandLogo} width="560" height="207" />
+          <img src={iconWhite} alt="" className={styles.brandIcon} />
         </Link>
 
         <div className={styles.navSection}>
@@ -67,9 +69,10 @@ export default function AppLayout({ children }) {
                 key={to}
                 to={to}
                 className={`${styles.navLink} ${isActive(to) ? styles.active : ''}`}
+                aria-label={label}
               >
                 <Icon size={16} strokeWidth={2} />
-                {label}
+                <span>{label}</span>
               </Link>
             ))}
           </nav>
@@ -84,7 +87,7 @@ export default function AppLayout({ children }) {
                 className={`${styles.navLink} ${isActive('/app/admin') ? styles.active : ''}`}
               >
                 <Users size={16} strokeWidth={2} />
-                Usuarios
+                <span>Usuarios</span>
                 {pending > 0 && <span className={styles.badge}>{pending}</span>}
               </Link>
             </nav>

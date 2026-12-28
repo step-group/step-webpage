@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import logoWhite from '../assets/step-logo-white.webp';
 import styles from './Auth.module.css';
 
 export default function Login() {
@@ -29,12 +30,11 @@ export default function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.panel}>
-        <div className={styles.panelLogo}>
-          <span className={styles.panelDot} />
-          <span className={styles.panelName}>STEP Lab</span>
+        <img src={logoWhite} alt="STEP" className={styles.panelLogo} width="560" height="207" />
+        <div className={styles.panelText}>
+          <h1 className={styles.panelHeading}>Departamento de Ingeniería Química y Bioprocesos</h1>
+          <p className={styles.panelSub}>Gestiona experimentos, plantillas e inventario de tu laboratorio en un solo lugar.</p>
         </div>
-        <h1 className={styles.panelHeading}>Departamento de Química y Bioprocesos</h1>
-        <p className={styles.panelSub}>Gestiona experimentos, plantillas e inventario de tu laboratorio en un solo lugar.</p>
       </div>
 
       <div className={styles.formPanel}>

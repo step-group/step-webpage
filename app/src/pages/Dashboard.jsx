@@ -8,32 +8,32 @@ const CARDS = [
   {
     to:    '/app/experiments',
     Icon:  FlaskConical,
-    color: '#2563eb',
-    bg:    '#eff6ff',
+    color: '#0073b2',
+    bg:    '#e5f2f9',
     title: 'Experimentos',
     desc:  'Registra y sigue el progreso de tus experimentos paso a paso.',
   },
   {
     to:    '/app/templates',
     Icon:  FileText,
-    color: '#7c3aed',
-    bg:    '#f5f3ff',
+    color: '#004a73',
+    bg:    '#e4edf2',
     title: 'Plantillas',
     desc:  'Crea protocolos reutilizables para agilizar nuevos experimentos.',
   },
   {
     to:    '/app/resources',
     Icon:  Package,
-    color: '#0891b2',
-    bg:    '#ecfeff',
+    color: '#007f74',
+    bg:    '#e2f4f2',
     title: 'Inventario',
     desc:  'Consulta y actualiza el inventario de materiales del laboratorio.',
   },
   {
     to:    '/app/publications',
     Icon:  BookOpen,
-    color: '#059669',
-    bg:    '#ecfdf5',
+    color: '#00814f',
+    bg:    '#e2f6ed',
     title: 'Publicaciones',
     desc:  'Gestiona publicaciones y asocia datasets experimentales a cada una.',
   },
@@ -45,7 +45,7 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <div className={styles.hero}>
-        <h2 className={styles.heading}>Bienvenida, {user?.name?.split(' ')[0]}</h2>
+        <h2 className={styles.heading}>Hola, {user?.name?.split(' ')[0]}</h2>
         <p className={styles.sub}>¿Qué quieres hacer hoy?</p>
       </div>
 

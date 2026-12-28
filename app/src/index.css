@@ -1,25 +1,37 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Slate/blue palette */
-  --color-primary:      #2563eb;
-  --color-primary-dark: #1d4ed8;
-  --color-bg:           #f1f5f9;
+  /* STEP brand: the six colors of the stripe, plus the logo navy */
+  --step-green:  #00a56b;
+  --step-teal:   #009386;
+  --step-cyan:   #0083a0;
+  --step-blue:   #0073b2;
+  --step-deep:   #004a73;
+  --step-jade:   #299985;
+  --step-navy:   #003d5c;
+  --step-stripe: linear-gradient(90deg,
+    var(--step-green) 0 16.667%, var(--step-teal) 0 33.333%, var(--step-cyan) 0 50%,
+    var(--step-blue)  0 66.667%, var(--step-deep) 0 83.333%, var(--step-jade) 0);
+
+  --color-primary:      var(--step-blue);
+  --color-primary-dark: #005a8c;
+  --color-bg:           #f3f7f9;
   --color-surface:      #ffffff;
-  --color-text:         #1e293b;
-  --color-text-muted:   #64748b;
-  --color-border:       #e2e8f0;
+  --color-text:         #12303f;
+  --color-text-muted:   #566e7c;
+  --color-border:       #dbe5ea;
   --color-error:        #ef4444;
   --color-success:      #22c55e;
   --radius:             8px;
 
   /* Sidebar */
-  --sidebar-bg:          #0f172a;
-  --sidebar-text:        #94a3b8;
-  --sidebar-text-hover:  #f1f5f9;
-  --sidebar-hover:       rgba(255,255,255,0.06);
-  --sidebar-active-bg:   rgba(59,130,246,0.18);
-  --sidebar-active-text: #93c5fd;
+  --sidebar-bg:          linear-gradient(180deg, #003d5c 0%, #012d45 100%);
+  --sidebar-text:        #b4cad6;
+  --sidebar-text-dim:    #86a6b7;
+  --sidebar-text-hover:  #ffffff;
+  --sidebar-hover:       rgba(255,255,255,0.07);
+  --sidebar-active-bg:   rgba(255,255,255,0.12);
+  --sidebar-active-text: #ffffff;
 }
 
 body {
