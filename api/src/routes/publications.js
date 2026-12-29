@@ -54,7 +54,6 @@ router.post('/', requireAuth, async (req, res) => {
 const SCOPUS_QUERY = [
   'AU-ID(57206894689)',                              // Gajardo-Parra, Nicolás
   'AU-ID(56619042400)',                              // Canales, Roberto
-  '(AUTHLASTNAME(Cea-Klapp) AND AUTHFIRST(E))',      // Cea-Klapp, Esteban
 ].join(' OR ');
 const SCOPUS_FIELDS = 'dc:identifier,dc:title,dc:creator,prism:publicationName,prism:coverDate,prism:doi';
 const SCOPUS_PAGE = 25;

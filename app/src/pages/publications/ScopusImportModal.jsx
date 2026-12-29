@@ -65,7 +65,7 @@ export default function ScopusImportModal({ onClose, onImported }) {
         <div className={styles.modalHeader}>
           <div>
             <h3 className={styles.modalTitle}>Importar desde Scopus</h3>
-            <p className={styles.modalSub}>Gajardo-Parra, Nicolás · Canales, Roberto · Cea-Klapp, Esteban</p>
+            <p className={styles.modalSub}>Gajardo-Parra, Nicolás · Canales, Roberto</p>
           </div>
           <button className={styles.closeBtn} onClick={onClose}>✕</button>
         </div>
