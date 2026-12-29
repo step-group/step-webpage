@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import AppLayout from '../layouts/AppLayout';
+import Avatar from '../components/Avatar';
 import ConfirmModal from '../components/ConfirmModal';
 import { useAuth } from '../context/AuthContext';
 import styles from './AdminUsers.module.css';
@@ -84,7 +85,7 @@ export default function AdminUsers() {
             <tbody>
               {users.map(u => (
                 <tr key={u.id}>
-                  <td>{u.name}</td>
+                  <td><span className={styles.person}><Avatar name={u.name} src={u.avatar} size={32} />{u.name}</span></td>
                   <td>{u.email}</td>
                   <td>
                     <span className={`${styles.badge} ${styles[STATUS_CLASS[u.status]]}`}>

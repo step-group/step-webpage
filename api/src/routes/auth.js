@@ -6,6 +6,11 @@ const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
+// The app sends a 256x256 JPEG (about 15 KB). SVG is refused because it can carry scripts.
+const AVATAR_MAX_LENGTH = 80000;
+const AVATAR_FORMAT = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+const isValidAvatar = v => typeof v === 'string' && v.length <= AVATAR_MAX_LENGTH && AVATAR_FORMAT.test(v);
+
 // POST /api/auth/register — solicitar acceso al lab
 router.post('/register', async (req, res) => {
   const { email, password, name } = req.body;
@@ -49,7 +54,7 @@ router.post('/login', async (req, res) => {
 
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, password_hash, must_change_password FROM users WHERE email = $1',
+      'SELECT id, email, name, role, status, password_hash, must_change_password, avatar FROM users WHERE email = $1',
       [email]
     );
 
@@ -79,7 +84,7 @@ router.post('/login', async (req, res) => {
       token,
       user: {
         id: user.id, email: user.email, name: user.name, role: user.role,
-        must_change_password: user.must_change_password,
+        must_change_password: user.must_change_password, avatar: user.avatar,
       },
     });
   } catch (err) {
@@ -88,9 +93,13 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// PATCH /api/auth/profile — editar nombre y/o contraseña
+// PATCH /api/auth/profile — editar nombre, foto (avatar; null la quita) y/o contraseña
 router.patch('/profile', requireAuth, async (req, res) => {
-  const { name, current_password, new_password } = req.body;
+  const { name, current_password, new_password, avatar } = req.body;
+
+  if (avatar !== undefined && avatar !== null && !isValidAvatar(avatar)) {
+    return res.status(400).json({ error: 'La foto debe ser una imagen JPG, PNG o WebP pequeña' });
+  }
 
   try {
     const result = await pool.query(
@@ -107,6 +116,11 @@ router.patch('/profile', requireAuth, async (req, res) => {
     if (name?.trim()) {
       updates.push(`name = $${idx++}`);
       values.push(name.trim());
+    }
+
+    if (avatar !== undefined) {
+      updates.push(`avatar = $${idx++}`);
+      values.push(avatar);
     }
 
     if (new_password) {
@@ -130,7 +144,7 @@ router.patch('/profile', requireAuth, async (req, res) => {
     if (!updates.length) return res.status(400).json({ error: 'Sin cambios para guardar' });
 
     const updated = await pool.query(
-      `UPDATE users SET ${updates.join(', ')} WHERE id = $${idx} RETURNING id, email, name, role, must_change_password`,
+      `UPDATE users SET ${updates.join(', ')} WHERE id = $${idx} RETURNING id, email, name, role, must_change_password, avatar`,
       [...values, req.user.id]
     );
 
@@ -194,7 +208,7 @@ router.get('/activity', requireAuth, async (req, res) => {
 router.get('/me', requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, created_at, must_change_password FROM users WHERE id = $1',
+      'SELECT id, email, name, role, status, created_at, must_change_password, avatar FROM users WHERE id = $1',
       [req.user.id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });

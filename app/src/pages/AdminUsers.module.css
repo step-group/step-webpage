@@ -68,7 +68,8 @@
   background: white;
 }
 
-.actions { display: flex; gap: 0.5rem; }
+.actions { white-space: nowrap; }
+.actions > * + * { margin-left: 0.5rem; }
 
 .btnView {
   padding: 0.3rem 0.75rem;
@@ -117,3 +118,5 @@
 }
 .tempNote { font-size: 0.82rem; color: var(--color-text-muted); margin: 0.9rem 0 1.1rem; line-height: 1.5; }
 .tempActions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+
+.person { display: flex; align-items: center; gap: 0.625rem; }

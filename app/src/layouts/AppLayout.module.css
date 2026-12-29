@@ -88,21 +88,6 @@
   border-top: 1px solid rgba(255,255,255,0.07);
 }
 
-.avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--step-teal);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  letter-spacing: 0.02em;
-}
-
 .userInfo {
   flex: 1;
   min-width: 0;

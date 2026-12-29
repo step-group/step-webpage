@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Home, FlaskConical, FileText, Package, BookOpen, CalendarDays, UserCircle, Users, LogOut, Settings } from 'lucide-react';
 import { api } from '../api/client';
+import Avatar from '../components/Avatar';
 import logoWhite from '../assets/step-logo-white.webp';
 import iconWhite from '../assets/step-icon-white.webp';
 import styles from './AppLayout.module.css';
@@ -16,14 +17,6 @@ const NAV = [
   { to: '/app/equipment',     label: 'Equipos',       Icon: CalendarDays },
   { to: '/app/profile',       label: 'Perfil',        Icon: UserCircle },
 ];
-
-function Initials({ name }) {
-  const parts = (name || '?').trim().split(' ');
-  const letters = parts.length >= 2
-    ? parts[0][0] + parts[parts.length - 1][0]
-    : parts[0].slice(0, 2);
-  return <span className={styles.avatar}>{letters.toUpperCase()}</span>;
-}
 
 export default function AppLayout({ children }) {
   const { user, logout } = useAuth();
@@ -95,7 +88,7 @@ export default function AppLayout({ children }) {
         )}
 
         <div className={styles.userRow}>
-          <Initials name={user?.name} />
+          <Avatar name={user?.name} src={user?.avatar} />
           <div className={styles.userInfo}>
             <span className={styles.userName}>{user?.name}</span>
             <span className={styles.userRole}>{user?.role === 'admin' ? 'Administrador' : isExternal ? 'Externo' : 'Miembro'}</span>

@@ -30,7 +30,7 @@ router.get('/pending-count', requireAdmin, async (req, res) => {
 router.get('/users', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, created_at FROM users ORDER BY created_at DESC'
+      'SELECT id, email, name, role, status, created_at, avatar FROM users ORDER BY created_at DESC'
     );
     res.json(result.rows);
   } catch (err) {
@@ -50,7 +50,7 @@ router.patch('/users/:id/status', requireAdmin, async (req, res) => {
 
   try {
     const result = await pool.query(
-      'UPDATE users SET status = $1 WHERE id = $2 RETURNING id, email, name, role, status',
+      'UPDATE users SET status = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar',
       [status, id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -72,7 +72,7 @@ router.patch('/users/:id/role', requireAdmin, async (req, res) => {
 
   try {
     const result = await pool.query(
-      'UPDATE users SET role = $1 WHERE id = $2 RETURNING id, email, name, role, status',
+      'UPDATE users SET role = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar',
       [role, id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -112,7 +112,7 @@ router.get('/users/:id/activity', requireAdmin, async (req, res) => {
   const userId = Number(req.params.id);
   try {
     const [userRes, expsRes, datasetsRes, pubsRes] = await Promise.all([
-      pool.query('SELECT id, name, email, role, status, created_at FROM users WHERE id = $1', [userId]),
+      pool.query('SELECT id, name, email, role, status, created_at, avatar FROM users WHERE id = $1', [userId]),
       pool.query(`
         SELECT e.id, e.title, e.status, e.date, e.state, e.created_at, e.updated_at,
           COUNT(DISTINCT d.id)::int                                     AS dataset_count,

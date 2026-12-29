@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import AppLayout from '../layouts/AppLayout';
+import Avatar from '../components/Avatar';
+import { fileToAvatar } from '../utils/avatarImage';
 import styles from './Profile.module.css';
 
 const STATUS_LABEL = {
@@ -53,6 +55,10 @@ export default function Profile() {
   const [nameErr, setNameErr]         = useState('');
   const [savingName, setSavingName]   = useState(false);
 
+  const fileInput = useRef(null);
+  const [photoErr, setPhotoErr]       = useState('');
+  const [savingPhoto, setSavingPhoto] = useState(false);
+
   const [pwd, setPwd] = useState({ current: '', next: '', confirm: '' });
   const [pwdMsg, setPwdMsg]   = useState('');
   const [pwdErr, setPwdErr]   = useState('');
@@ -64,6 +70,25 @@ export default function Profile() {
     if (user?.role === 'external') return;
     api.auth.activity().then(setActivity).catch(() => {});
   }, [user?.role]);
+
+  async function savePhoto(getAvatar) {
+    setPhotoErr('');
+    setSavingPhoto(true);
+    try {
+      const { user: updated, token } = await api.auth.updateProfile({ avatar: await getAvatar() });
+      login(token, updated);
+    } catch (err) {
+      setPhotoErr(err.message);
+    } finally {
+      setSavingPhoto(false);
+    }
+  }
+
+  function onPhotoChosen(e) {
+    const file = e.target.files[0];
+    e.target.value = ''; // lets the same file be chosen again
+    if (file) savePhoto(() => fileToAvatar(file));
+  }
 
   async function saveName(e) {
     e.preventDefault();
@@ -116,6 +141,24 @@ export default function Profile() {
         {/* Nombre */}
         <section className={styles.card}>
           <h3 className={styles.sectionTitle}>Información personal</h3>
+          <div className={styles.photoRow}>
+            <Avatar name={user?.name} src={user?.avatar} size={88} />
+            <div>
+              <div className={styles.photoActions}>
+                <button type="button" className={styles.btnSecondary} disabled={savingPhoto} onClick={() => fileInput.current.click()}>
+                  {savingPhoto ? 'Guardando...' : user?.avatar ? 'Cambiar foto' : 'Subir foto'}
+                </button>
+                {user?.avatar && (
+                  <button type="button" className={styles.btnText} disabled={savingPhoto} onClick={() => savePhoto(() => null)}>
+                    Quitar
+                  </button>
+                )}
+              </div>
+              <p className={styles.photoHint}>JPG o PNG. Se recorta en forma de círculo.</p>
+              {photoErr && <p className={styles.error} role="alert">{photoErr}</p>}
+            </div>
+            <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={onPhotoChosen} hidden aria-label="Foto de perfil" />
+          </div>
           <form onSubmit={saveName} className={styles.form}>
             <label className={styles.label}>
               Nombre completo

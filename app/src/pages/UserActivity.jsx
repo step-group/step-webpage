@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
+import Avatar from '../components/Avatar';
 import AppLayout from '../layouts/AppLayout';
 import styles from './UserActivity.module.css';
 
@@ -56,7 +57,7 @@ export default function UserActivity() {
       {data && (
         <>
           <div className={styles.userCard}>
-            <div className={styles.avatar}>{initials(data.user.name)}</div>
+            <Avatar name={data.user.name} src={data.user.avatar} size={48} />
             <div className={styles.userInfo}>
               <span className={styles.userName}>{data.user.name}</span>
               <span className={styles.userMeta}>{data.user.email}</span>
@@ -135,13 +136,6 @@ export default function UserActivity() {
       )}
     </AppLayout>
   );
-}
-
-function initials(name = '') {
-  const parts = name.trim().split(' ');
-  return parts.length >= 2
-    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-    : name.slice(0, 2).toUpperCase();
 }
 
 function fmtDate(iso) {
