@@ -1,0 +1,78 @@
+/* PAGE_TITLE page only. Everything is scoped to #PAGE_NAME. */
+#PAGE_NAME {
+  --green: #00a56a; --teal: #009386; --cyan: #0083a0; --blue: #0073b1; --deep: #004a73; --jade: #299985;
+  --navy: #003c5b; --ink: #3b393a; --mute: #626066; --rule: #e2e6e9;
+  color: var(--ink); font: 400 16px/1.55 "Plus Jakarta Sans", Calibri, sans-serif;
+}
+#PAGE_NAME *, #PAGE_NAME *::before, #PAGE_NAME *::after { box-sizing: border-box; }
+#PAGE_NAME h1 { margin: 0; font: inherit; font-size: 36px; line-height: 1.15; }
+#PAGE_NAME h2 { margin: 0 0 9px; font: inherit; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+#PAGE_NAME h3 { margin: 0; font: inherit; font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+#PAGE_NAME h4 { margin: 0 0 4px; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+#PAGE_NAME p { margin: 0; font-size: inherit; }
+#PAGE_NAME button { font: inherit; color: inherit; cursor: pointer; }
+#PAGE_NAME sub { bottom: -.25em; font-size: .72em; }
+#PAGE_NAME [hidden] { display: none; }
+#PAGE_NAME :focus:not(:focus-visible) { outline: none; }
+#PAGE_NAME :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+#PAGE_NAME section { margin-bottom: 60px; scroll-margin-top: 110px; }
+#PAGE_NAME .step-line { height: 8px; margin: 18px 0 28px; background: linear-gradient(90deg, var(--green) 0 16.67%, var(--teal) 0 33.33%, var(--cyan) 0 50%, var(--blue) 0 66.67%, var(--deep) 0 83.33%, var(--jade) 0); }
+#PAGE_NAME .step-mini { width: 72px; height: 6px; margin-bottom: 18px; background: linear-gradient(90deg, var(--green) 0 25%, var(--teal) 0 50%, var(--blue) 0 75%, var(--navy) 0); }
+#PAGE_NAME .st-text { margin-bottom: 24px; text-align: justify; }
+#PAGE_NAME .st-lead { margin-bottom: 40px; font-size: 17px; line-height: 1.6; }
+#PAGE_NAME .ill { display: block; max-width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#PAGE_NAME .st-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: #00665d; text-decoration: none; }
+#PAGE_NAME .st-go::after { content: "\2192"; transition: transform .15s; }
+#PAGE_NAME .st-go:hover::after { transform: translateX(4px); }
+
+/* Cards */
+#PAGE_NAME .st-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 34px; }
+#PAGE_NAME .st-cards button {
+  display: flex; align-items: center; gap: 16px; padding: 16px; border: 1.5px solid #d7e1e6; border-top: 8px solid var(--c); border-radius: 4px; background: none;
+  font-size: 17px; font-weight: 700; line-height: 1.3; text-align: left; color: var(--navy); transition: background .2s, border-color .2s, transform .2s;
+}
+#PAGE_NAME .st-cards .ill { flex: none; width: 112px; height: 112px; }
+#PAGE_NAME .st-cards small { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 400; color: var(--mute); }
+#PAGE_NAME .st-cards button:hover { border-color: var(--c); transform: translateY(-3px); }
+#PAGE_NAME .st-cards button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, #fff); }
+#PAGE_NAME .st-cards .on small { color: var(--ink); }
+
+/* Panel with numbered steps */
+#PAGE_NAME .st-panel { position: relative; margin-top: 24px; padding: 28px 32px; border-top: 8px solid var(--c); background: color-mix(in srgb, var(--c) 9%, #fff); }
+#PAGE_NAME .st-panel.ready::before { content: ""; position: absolute; top: -22px; left: calc((var(--at) + .5) * 100% / var(--n) - 14px); border: 14px solid transparent; border-top: 0; border-bottom-color: var(--c); }
+#PAGE_NAME .st-panel h3 { margin-bottom: 8px; }
+#PAGE_NAME .st-panel ol { display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 24px; margin: 22px 0 0; padding: 0; list-style: none; }
+#PAGE_NAME .st-panel li { position: relative; }
+#PAGE_NAME .st-panel li p { font-size: 14.5px; line-height: 1.5; }
+#PAGE_NAME .st-disc { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; margin-bottom: 14px; border: 4px solid var(--c); border-radius: 50%; background: #fff; }
+#PAGE_NAME .st-disc .ill { width: 68px; height: 68px; }
+#PAGE_NAME .st-disc b { position: absolute; left: -8px; top: -6px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 3px solid #fff; border-radius: 50%; background: var(--c); color: #fff; font-size: 18px; font-weight: 800; }
+#PAGE_NAME .st-panel li:not(:last-child)::after { content: ""; position: absolute; top: 49px; left: 104px; width: calc(100% - 80px); border-top: 6px solid color-mix(in srgb, var(--c) 40%, #fff); }
+
+/* Columns */
+#PAGE_NAME .st-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 4px; margin-bottom: 14px; }
+#PAGE_NAME .st-columns > div { padding: 20px 18px 0 0; border-top: 8px solid var(--c); font-size: 14.5px; line-height: 1.5; }
+#PAGE_NAME .st-columns svg { display: block; width: 84px; height: 84px; margin-bottom: 12px; color: var(--c); }
+#PAGE_NAME .st-columns h3 { margin-bottom: 5px; font-size: 16px; }
+
+/* List */
+#PAGE_NAME .st-list { margin: 0; padding: 0; list-style: none; }
+#PAGE_NAME .st-list li { display: grid; grid-template-columns: 132px minmax(0, 1fr) 210px; gap: 4px 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
+#PAGE_NAME .st-list b { font-size: 19px; font-weight: 800; color: var(--navy); }
+#PAGE_NAME .st-list small { font-size: 14px; color: var(--mute); }
+
+@media (max-width: 991px) {
+  #PAGE_NAME .st-panel.ready::before { display: none; }
+  #PAGE_NAME .st-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 22px; }
+  #PAGE_NAME .st-cards button { padding: 10px 14px; }
+  #PAGE_NAME .st-cards .ill { width: 84px; height: 84px; }
+  #PAGE_NAME .st-panel ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #PAGE_NAME .st-panel li { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 16px; }
+  #PAGE_NAME .st-disc { grid-row: 1 / 9; width: 78px; height: 78px; margin: 0; }
+  #PAGE_NAME .st-disc .ill { width: 52px; height: 52px; }
+  #PAGE_NAME .st-disc b { width: 30px; height: 30px; font-size: 15px; }
+  #PAGE_NAME .st-panel li:not(:last-child)::after { top: 78px; bottom: -20px; left: 36px; width: 0; border-top: 0; border-left: 6px solid color-mix(in srgb, var(--c) 40%, #fff); }
+  #PAGE_NAME .st-list li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) { #PAGE_NAME .st-text { text-align: left; } #PAGE_NAME .st-panel { padding: 22px 16px; } }
+@media (prefers-reduced-motion: reduce) { #PAGE_NAME *, #PAGE_NAME *::after { animation: none !important; transition: none !important; } }

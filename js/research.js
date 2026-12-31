@@ -36,7 +36,7 @@
   openFromHash(location.hash);
 
   var more = document.querySelector('.rs-more');
-  var older = all('.rs-finished li').slice(5);
+  var older = all('#finished li').slice(5);
   var label = more.textContent;
   function toggle(open) {
     older.forEach(function (li) { li.hidden = !open; });

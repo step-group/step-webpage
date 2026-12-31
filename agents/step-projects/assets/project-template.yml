@@ -1,0 +1,18 @@
+# One project for the STEP Research page. Copy this file, fill it in and run
+#     python scripts/project.py check my-project.yml
+# Texts accept <sub> and <sup>, for example CO<sub>2</sub>. The limits are explained in references/spec.md
+
+id: shortname                       # 2 to 12 lowercase letters or digits. It becomes the link /research#project-shortname
+short: "Name for the card"          # up to 34 characters
+title: "Full title of the project in one direct sentence"          # up to 95 characters
+icon: sep                           # drawing of the card, a file research-<icon>.svg of step-figures
+stages: [mol, eq, sep]              # stages of the lab that it uses, from mol, prop, eq, sep, sim, lca
+grant: Fondecyt 0000000             # programme and number
+period: 2027 to 2030
+investigator: Name Surname
+collaborators: Name Surname, Name Surname
+text: "Three sentences. The problem and why it matters, what the project does about it, and what it will deliver."
+steps:                              # 3 to 5 steps. icon is a file research-<icon>.svg, title up to 26 characters, text up to 90
+  - { icon: mol, title: "First step", text: "What is done, with the method or material that makes it specific." }
+  - { icon: eq, title: "Second step", text: "What is done, with the method or material that makes it specific." }
+  - { icon: sep, title: "Third step", text: "What is done, with the method or material that makes it specific." }

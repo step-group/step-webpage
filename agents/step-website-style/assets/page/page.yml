@@ -1,0 +1,48 @@
+# Texts of the PAGE_TITLE page. Texts accept HTML, for example CO<sub>2</sub>.
+# Icons are the files in _includes/icons/, see the catalog of agents/step-figures. Colors follow the STEP line.
+
+intro: One paragraph of 60 to 90 words that says what this page offers and for whom. Write it for a visitor who does not know the laboratory, name the methods and applications that make the group different, and finish with what the visitor can do here. This sample text has the right length for the space, so that the page can be judged before the final text is ready, and it must be replaced before anything is published.
+
+choose_title: Title of the choice
+options:
+  - name: First option
+    note: Short note
+    icon: under
+    color: "#009386"
+    text: One or two sentences about this option, with the information that a visitor needs before the steps.
+    steps:
+      - { icon: step-explore, title: "First step", text: "What the visitor does, in one sentence." }
+      - { icon: step-mail, title: "Second step", text: "What the visitor does, in one sentence." }
+      - { icon: step-form, title: "Third step", text: "What the visitor does, in one sentence." }
+  - name: Second option
+    note: Short note
+    icon: grad
+    color: "#0073b1"
+    text: One or two sentences about this option, with the information that a visitor needs before the steps.
+    steps:
+      - { icon: step-talk, title: "First step", text: "What the visitor does, in one sentence." }
+      - { icon: step-fund, title: "Second step", text: "What the visitor does, in one sentence." }
+  - name: Third option
+    note: Short note
+    icon: post
+    color: "#004a73"
+    text: One or two sentences about this option, with the information that a visitor needs before the steps.
+    steps:
+      - { icon: step-call, title: "First step", text: "What the visitor does, in one sentence." }
+      - { icon: step-cv, title: "Second step", text: "What the visitor does, in one sentence." }
+      - { icon: step-sponsor, title: "Third step", text: "What the visitor does, in one sentence." }
+
+columns_title: Title of the columns
+columns_text: One or two sentences that connect the columns and explain why they are shown together on this page.
+columns:
+  - { icon: area-exp, color: "#00a56a", name: Experiments, text: "One sentence with specific content." }
+  - { icon: area-mod, color: "#009386", name: Modeling, text: "One sentence with specific content." }
+  - { icon: area-ext, color: "#0073b1", name: Extraction, text: "One sentence with specific content." }
+  - { icon: area-pro, color: "#004a73", name: Processes, text: "One sentence with specific content." }
+link_text: See our research projects
+link_url: /research
+
+list_title: Title of the list
+list:
+  - { when: "2027", what: "What happened or will happen, newest first.", where: "Place or programme" }
+  - { when: "2026", what: "What happened or will happen, newest first.", where: "Place or programme" }

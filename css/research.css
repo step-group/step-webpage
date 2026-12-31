@@ -79,7 +79,8 @@
 #research .rs-project li h4 { margin-bottom: 4px; }
 #research .rs-project li p { font-size: 14.5px; line-height: 1.5; }
 
-/* Finished projects */
+/* Other current and finished projects */
+#research .rs-other { margin: 36px 0 14px; font-size: 18px; }
 .rs-finished { margin: 0; padding: 0; list-style: none; }
 .rs-finished li { display: grid; grid-template-columns: 132px minmax(0, 1fr) 210px; gap: 4px 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
 .rs-finished b { font-size: 19px; font-weight: 800; color: var(--navy); white-space: nowrap; }

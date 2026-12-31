@@ -32,9 +32,11 @@
 #site-footer .site-links a:hover { background: #003c5b; color: #fff; }
 .site-links svg { width: 20px; height: 20px; }
 
+.st-page { padding: 28px 0 20px; }
+
 /* Pages with plain text, such as News */
-#textid:not(:has(#positions)) h1 { margin: 0 0 28px; font-family: inherit; font-weight: 400; }
-#textid:not(:has(#positions)) { font: 400 16px/1.6 "Plus Jakarta Sans", Calibri, sans-serif; min-height: 55vh; padding-top: 28px; padding-bottom: 48px; }
+#textid:not(:has(#positions, .st-page)) h1 { margin: 0 0 28px; font-family: inherit; font-weight: 400; }
+#textid:not(:has(#positions, .st-page)) { font: 400 16px/1.6 "Plus Jakarta Sans", Calibri, sans-serif; min-height: 55vh; padding-top: 28px; padding-bottom: 48px; }
 
 @media (max-width: 991px) {
   #site-menu { display: flex; }

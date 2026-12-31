@@ -6,3 +6,6 @@ _site
 _config.dev.yml
 .claude/worktrees/
 .claude/settings.local.json
+agents/dist/
+__pycache__/
+shots*/

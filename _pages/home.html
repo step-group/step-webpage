@@ -36,7 +36,7 @@ permalink: /
   <div class="site-w">
     <h2>{{ home.work_title }}</h2><div class="step-mini"></div>
     <div class="hm-tiles">
-      {% for p in research.current %}<a class="hm-project" href="{{ root }}/research#project-{{ p.id }}" style="--c:{{ p.color }}">{% include icons/research-{{ p.icon }}.svg %}<span><b>{{ p.short }}</b><small>{{ p.grant }}<br>{{ p.period }}</small></span></a>
+      {% for id in research.highlighted %}{% assign p = research.current | where: "id", id | first %}<a class="hm-project" href="{{ root }}/research#project-{{ p.id }}" style="--c:{{ research.highlight_colors[forloop.index0] }}">{% include icons/research-{{ p.icon }}.svg %}<span><b>{{ p.short }}</b><small>{{ p.grant }}<br>{{ p.period }}</small></span></a>
       {% endfor %}
 
       <div class="hm-stats" id="hm-stats">

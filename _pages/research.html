@@ -27,7 +27,7 @@ permalink: /research
     <div><h3>{{ s.name }}</h3><p>{{ s.text }}</p></div>
     <div>
       <h4>Projects that use it</h4>
-      <ul>{% for p in data.current %}{% if s.projects contains p.id %}<li><a href="#project-{{ p.id }}">{{ p.short }}</a></li>{% endif %}{% endfor %}</ul>
+      <ul>{% for id in data.highlighted %}{% assign p = data.current | where: "id", id | first %}{% if p.stages contains s.icon %}<li><a href="#project-{{ p.id }}">{{ p.short }}</a></li>{% endif %}{% endfor %}</ul>
     </div>
   </div>
   {% endfor %}
@@ -37,11 +37,11 @@ permalink: /research
   <h2>Current projects</h2>
   <div class="step-mini"></div>
   <div class="rs-pick">
-    {% for p in data.current %}<button type="button" data-project="{{ p.id }}" aria-controls="project-{{ p.id }}" style="--c:{{ p.color }}">{% include icons/research-{{ p.icon }}.svg %}<span>{{ p.short }}<small>{{ p.period }}</small></span></button>
+    {% for id in data.highlighted %}{% assign p = data.current | where: "id", id | first %}<button type="button" data-project="{{ p.id }}" aria-controls="project-{{ p.id }}" style="--c:{{ data.highlight_colors[forloop.index0] }}">{% include icons/research-{{ p.icon }}.svg %}<span>{{ p.short }}<small>{{ p.period }}</small></span></button>
     {% endfor %}
   </div>
-  {% for p in data.current %}
-  <article class="rs-panel rs-project" id="project-{{ p.id }}" style="--c:{{ p.color }};--at:{{ forloop.index0 }};--n:{{ data.current | size }}">
+  {% for id in data.highlighted %}{% assign p = data.current | where: "id", id | first %}
+  <article class="rs-panel rs-project" id="project-{{ p.id }}" style="--c:{{ data.highlight_colors[forloop.index0] }};--at:{{ forloop.index0 }};--n:{{ data.highlighted | size }}">
     <h3>{{ p.title }}</h3>
     <div class="rs-facts"><span><b>{{ p.grant }}</b></span><span>{{ p.period }}</span><span>Investigator <b>{{ p.investigator }}</b></span><span>With {{ p.collaborators }}</span></div>
     <p>{{ p.text }}</p>
@@ -51,6 +51,11 @@ permalink: /research
     </ol>
   </article>
   {% endfor %}
+  {% assign total = data.current | size %}{% assign shown = data.highlighted | size %}{% if total > shown %}
+  <h3 class="rs-other">Other current projects</h3>
+  <ul class="rs-finished">
+    {% for p in data.current %}{% unless data.highlighted contains p.id %}<li><b>{{ p.period | replace: " to ", "–" }}</b><span>{{ p.title }}</span><small>{{ p.grant }}<br>{{ p.investigator }}</small></li>{% endunless %}{% endfor %}
+  </ul>{% endif %}
 </section>
 
 <section>

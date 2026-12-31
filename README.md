@@ -20,8 +20,13 @@ _layouts/       page skeletons (default, homelay, textlay, publications, team, r
 _includes/      header, footer, icons
 _sass/, css/    Bootstrap 3 styles
 images/         homepic/ (group photo), teampic/, researchpic/, logopic/
+agents/         style guides, drawing kit and scripts
 app/, api/      the lab platform — see their own READMEs
 ```
+
+## Style and agents
+
+The graphic style of the site is written down in [`agents/`](agents/README.md), with three agents that also work as Claude skills. `step-website-style` makes pages, `step-figures` makes icons and schemes, and `step-projects` makes the research projects with their steps. Read them before you change the look of anything.
 
 ## Contributing
 
@@ -136,7 +141,7 @@ The texts, steps, links and admission months are in `_data/positions.yml`. The i
 
 ### Research page and Home
 
-The Research texts, stages, current projects and finished projects are in `_data/research.yml`. The drawings are `_includes/icons/research-*.svg`. To close a project, move it from `current` to `finished` and remove its id from the stages.
+The Research texts, stages, current projects and finished projects are in `_data/research.yml`. The drawings are `_includes/icons/research-*.svg`. The line `highlighted` chooses the three projects shown as cards on Research and Home, and their order. The other current projects appear in a short list. `agents/step-projects/scripts/project.py` adds, rotates and closes projects.
 
 The Home texts are in `_data/home.yml`. Its stages and projects come from `_data/research.yml`, its numbers from `_data/publications.yml` and `_data/scopus_stats.yml`, and its news from `_data/news.yml` (newest first, the first one fills the news tile). The group photo is `images/homepic/group.jpg`. The header and footer of every page are `_includes/header.html` and `_includes/footer.html`, styled in `css/site.css`.
 

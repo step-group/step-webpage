@@ -1,0 +1,55 @@
+---
+title: "STEP Research Laboratory - PAGE_TITLE"
+layout: textlay
+excerpt: "PAGE_TITLE"
+sitemap: false
+permalink: /PAGE_NAME
+---
+{% assign data = site.data.PAGE_DATA %}{% assign root = site.url | append: site.baseurl %}
+<link rel="stylesheet" href="{{ root }}/css/PAGE_NAME.css">
+{% include icons/defs.svg %}
+<div id="PAGE_NAME" class="st-page">
+  <h1>PAGE_TITLE</h1>
+  <div class="step-line"></div>
+  <p class="st-text st-lead">{{ data.intro }}</p>
+
+  <!-- Cards that choose a panel with numbered steps. Remove this section if the page has nothing to choose -->
+  <section>
+    <h2>{{ data.choose_title }}</h2><div class="step-mini"></div>
+    <div class="st-cards">
+      {% for o in data.options %}<button type="button" aria-controls="option-{{ forloop.index0 }}" style="--c:{{ o.color }}">{% include icons/{{ o.icon }}.svg %}<span>{{ o.name }}<small>{{ o.note }}</small></span></button>
+      {% endfor %}
+    </div>
+    {% for o in data.options %}
+    <article class="st-panel" id="option-{{ forloop.index0 }}" style="--c:{{ o.color }};--at:{{ forloop.index0 }};--n:{{ data.options | size }}">
+      <h3>{{ o.name }}</h3>
+      <p>{{ o.text }}</p>
+      <ol style="--k:{{ o.steps | size }}">
+        {% for s in o.steps %}<li><div class="st-disc">{% include icons/{{ s.icon }}.svg %}<b aria-hidden="true">{{ forloop.index }}</b></div><h4>{{ s.title }}</h4><p>{{ s.text }}</p></li>
+        {% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </section>
+
+  <!-- Columns with a flat icon under a colour bar -->
+  <section>
+    <h2>{{ data.columns_title }}</h2><div class="step-mini"></div>
+    <p class="st-text">{{ data.columns_text }}</p>
+    <div class="st-columns">
+      {% for c in data.columns %}<div style="--c:{{ c.color }}">{% include icons/{{ c.icon }}.svg %}<h3>{{ c.name }}</h3><p>{{ c.text }}</p></div>
+      {% endfor %}
+    </div>
+    <p><a class="st-go" href="{{ root }}{{ data.link_url }}">{{ data.link_text }}</a></p>
+  </section>
+
+  <!-- List with dates -->
+  <section>
+    <h2>{{ data.list_title }}</h2><div class="step-mini"></div>
+    <ul class="st-list">
+      {% for i in data.list %}<li><b>{{ i.when }}</b><span>{{ i.what }}</span><small>{{ i.where }}</small></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+<script src="{{ root }}/js/PAGE_NAME.js"></script>

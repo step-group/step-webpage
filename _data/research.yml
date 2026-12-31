@@ -8,45 +8,44 @@ intro:
 route_intro: Every project follows this route, in full or in part. Choose a stage to see what we do there and which projects use it.
 
 # The first three stages are the liquid system design and the last three the process design.
-# "projects" lists the ids of the current projects that use each stage.
 stages:
   - name: Molecular structure
     icon: mol
     color: "#00a56a"
     text: "We describe how the molecules of a mixture interact, using charge distributions from quantum chemistry and molecular dynamics simulations. This explains why a solvent dissolves a solute or keeps an enzyme stable."
-    projects: [co2, aro, bio]
   - name: Physical properties
     icon: prop
     color: "#009386"
     text: "We measure and model density, viscosity, surface tension and water activity. These data validate our models and decide whether a solvent can be used in real equipment."
-    projects: [aro, bio]
   - name: Equilibrium modeling
     icon: eq
     color: "#0083a0"
     text: "We predict phase equilibria and solubility with COSMO-RS and PC-SAFT. The models let us screen many solvents on the computer and take only the best candidates to the laboratory."
-    projects: [co2, aro, bio]
   - name: Separation process
     icon: sep
     color: "#0073b1"
     text: "We test the selected solvents in extraction, absorption and membrane units, often with deep eutectic solvents and ionic liquids as greener alternatives to organic solvents."
-    projects: [co2, aro, bio]
   - name: Process simulation
     icon: sim
     color: "#004a73"
     text: "We build the complete process in Aspen Plus to calculate its energy demand and compare separation sequences before scaling up."
-    projects: [co2, aro]
   - name: Life cycle assessment
     icon: lca
     color: "#299985"
     text: "We evaluate the environmental impact and the cost of the solvent and the process, so that a greener solvent also means a more sustainable process."
-    projects: [co2]
 
+# The three projects shown on the Research and Home pages, in this order. To rotate them, change the ids.
+highlighted: [co2, aro, bio]
+highlight_colors: ["#009386", "#0073b1", "#004a73"]    # first, second and third place
+
+# All current projects. Those that are not highlighted appear in a short list on the Research page.
+# "stages" lists the icons of the stages that the project uses.
 current:
   - id: co2
     short: "CO<sub>2</sub> capture and conversion"
     title: "CO<sub>2</sub> capture and its conversion into high-value chemicals with green H<sub>2</sub>"
     icon: co2
-    color: "#009386"
+    stages: [mol, eq, sep, sim, lca]
     grant: Anillo ACT240050
     period: 2024 to 2027
     investigator: Roberto Canales
@@ -62,7 +61,7 @@ current:
     short: "Natural aromas by fermentation"
     title: "In-situ product removal of aromas produced by fermentation"
     icon: aro
-    color: "#0073b1"
+    stages: [mol, prop, eq, sep, sim]
     grant: Fondecyt 1240931
     period: 2024 to 2028
     investigator: Roberto Canales
@@ -76,7 +75,7 @@ current:
     short: "Liquid systems for biocatalysis"
     title: "Tailored liquid systems for biocatalytic reactions"
     icon: bio
-    color: "#004a73"
+    stages: [mol, prop, eq, sep]
     grant: Fondecyt 3250050
     period: 2025 to 2028
     investigator: Nicolás Gajardo-Parra

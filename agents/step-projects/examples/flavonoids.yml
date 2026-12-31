@@ -1,0 +1,16 @@
+# Worked example. The project is invented, only to show the format, and it must not be published.
+id: flavo
+short: "Flavonoids with green CO<sub>2</sub>"
+title: "Supercritical extraction of plant flavonoids with CO<sub>2</sub> modified with aqueous ethanol"
+icon: sfe
+stages: [prop, eq, sep, sim]
+grant: Example 0000000
+period: 2027 to 2030
+investigator: Name of the investigator
+collaborators: Name of a collaborator
+text: "Flavonoids are valuable plant compounds that barely dissolve in pure CO<sub>2</sub>. We add small amounts of water and ethanol so that supercritical CO<sub>2</sub> can extract them without organic solvents. The result is a cleaner extract and the data needed to design the process."
+steps:
+  - { icon: plant, title: "Prepare the plant", text: "Selection and conditioning of plants that are rich in flavonoids." }
+  - { icon: eq, title: "Measure the solubility", text: "Phase equilibrium of flavonoids in CO<sub>2</sub> with water and ethanol." }
+  - { icon: sfe, title: "Extract with CO<sub>2</sub>", text: "Extraction curves at different pressures, temperatures and cosolvent contents." }
+  - { icon: sim, title: "Design the process", text: "Scale-up of the extractor and recovery of CO<sub>2</sub> and ethanol." }
