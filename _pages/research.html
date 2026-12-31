@@ -34,7 +34,7 @@ permalink: /research
 </section>
 
 <section id="projects">
-  <h2>Current projects</h2>
+  <h2>Featured projects</h2>
   <div class="step-mini"></div>
   <div class="rs-pick">
     {% for id in data.highlighted %}{% assign p = data.current | where: "id", id | first %}<button type="button" data-project="{{ p.id }}" aria-controls="project-{{ p.id }}" style="--c:{{ data.highlight_colors[forloop.index0] }}">{% include icons/research-{{ p.icon }}.svg %}<span>{{ p.short }}<small>{{ p.period }}</small></span></button>
@@ -51,12 +51,16 @@ permalink: /research
     </ol>
   </article>
   {% endfor %}
-  {% assign total = data.current | size %}{% assign shown = data.highlighted | size %}{% if total > shown %}
-  <h3 class="rs-other">Other current projects</h3>
-  <ul class="rs-finished">
-    {% for p in data.current %}{% unless data.highlighted contains p.id %}<li><b>{{ p.period | replace: " to ", "–" }}</b><span>{{ p.title }}</span><small>{{ p.grant }}<br>{{ p.investigator }}</small></li>{% endunless %}{% endfor %}
-  </ul>{% endif %}
 </section>
+
+{% assign total = data.current | size %}{% assign shown = data.highlighted | size %}{% if total > shown %}{% assign newest = data.current | sort: "period" | reverse %}<section id="current-projects">
+  <h2>Current projects</h2>
+  <div class="step-mini"></div>
+  <ul class="rs-finished">
+    {% for p in newest %}{% unless data.highlighted contains p.id %}<li><b>{{ p.period | replace: " to ", "–" }}</b><span>{{ p.title }}</span><small>{{ p.grant }}<br>{% if p.member %}{{ p.member }}<br>{{ p.role }}{% else %}{{ p.investigator }}{% endif %}</small></li>
+    {% endunless %}{% endfor %}
+  </ul>
+</section>{% endif %}
 
 <section>
   <h2>Finished projects</h2>

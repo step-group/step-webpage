@@ -40,8 +40,8 @@ python agents/step-projects/scripts/project.py list                       which 
 python agents/step-projects/scripts/project.py close co2 --role "Principal Investigator"
 ```
 
-- `add` writes the project in `_data/research.yml` and copies its drawings.
-- `highlight` changes the cards of the Research page and the tiles of Home at the same time. The colors belong to the place and not to the project, so any three look right together. Every other current project appears in the list "Other current projects".
+- `add` writes the project in `_data/research.yml` and copies its drawings. A project that is only for the list needs `id`, `short`, `title`, `grant`, `period`, and `investigator` or `member` and `role`. Keep there any other known fact, such as `title_es`, `partners`, `links` or `source`, because `highlight` refuses the project until its panel is written.
+- `highlight` changes the cards of the Research page and the tiles of Home at the same time. The colors belong to the place and not to the project, so any three look right together. They appear under "Featured projects", and every other current project appears in the list "Current projects".
 - `close` moves the project to the top of the finished list. It must not be highlighted, so choose another three first. The finished list goes from the newest to the oldest, so check its place.
 
 After that, follow `step-website-style/references/workflow.md` to build the site, look at Research and Home on three screen sizes, ask for permission and publish. The address `/research#project-id` opens a highlighted project directly, which is useful for emails and slides.

@@ -7,6 +7,7 @@
     python project.py figure  co2                            figure of a project that is already on the website
     python project.py list                                   projects, and which ones are highlighted
     python project.py add     my.yml                         adds it to _data/research.yml as a current project
+                                                             (id, short, title, grant, period, member and role are enough for the list)
     python project.py highlight co2 flavo bio                chooses the three highlighted projects and their order
     python project.py close   co2 --role "Principal Investigator"     moves it to the finished projects
 
@@ -42,6 +43,7 @@ except ImportError:
 
 STAGES = ["mol", "prop", "eq", "sep", "sim", "lca"]
 COLORS = ["#009386", "#0073b1", "#004a73"]
+LISTED = ["id", "short", "title", "grant", "period"]      # enough for the list "Current projects", plus investigator or member and role
 FIELDS = ["id", "short", "title", "icon", "stages", "grant", "period", "investigator", "collaborators", "text", "steps"]
 plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", str(s)))
 
@@ -140,6 +142,18 @@ def check(p, folder=None, site=None):
     return out
 
 
+def check_listed(p):
+    """Checks a project that only goes to the list "Current projects"."""
+    out = [f"E {k} is missing" for k in LISTED if not p.get(k)]
+    if not p.get("investigator") and not (p.get("member") and p.get("role")):
+        out.append("E give the investigator, or the member of the group and their role")
+    if p.get("id") and not re.fullmatch(r"[a-z0-9]{2,12}", str(p["id"])):
+        out.append("E id must have 2 to 12 lowercase letters or digits")
+    if p.get("period") and not re.fullmatch(r"\d{4} to \d{4}", str(p["period"])):
+        out.append("E period must look like 2027 to 2030")
+    return out
+
+
 def load(name, site):
     f = pathlib.Path(name)
     if f.suffix in (".yml", ".yaml"):
@@ -149,8 +163,8 @@ def load(name, site):
     sys.exit(f"{name} is neither a file nor a project of the website")
 
 
-def report(p, folder, site):
-    r = check(p, folder, site)
+def report(p, folder, site, listed=False):
+    r = check_listed(p) if listed else check(p, folder, site)
     print(f"{p.get('id')}  {'ok' if not r else ''}")
     for x in r:
         print("  ", x)
@@ -244,6 +258,11 @@ def quote(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def block_listed(p):
+    text = yaml.safe_dump([p], allow_unicode=True, sort_keys=False, width=10000)
+    return "".join(f"  {line}\n" for line in text.splitlines())
+
+
 def block(p):
     steps = "".join(f"      - {{ icon: {s['icon']}, title: {quote(s['title'])}, text: {quote(s['text'])} }}\n" for s in p["steps"])
     return (f"  - id: {p['id']}\n    short: {quote(p['short'])}\n    title: {quote(p['title'])}\n    icon: {p['icon']}\n    stages: [{', '.join(p['stages'])}]\n"
@@ -254,15 +273,16 @@ def add(p, folder, site):
     site.need()
     if site.project(p["id"]):
         sys.exit(f"{p['id']} is already on the website")
-    for i in dict.fromkeys([p["icon"], *(s["icon"] for s in p["steps"])]):
+    listed = not p.get("steps")
+    for i in [] if listed else dict.fromkeys([p["icon"], *(s["icon"] for s in p["steps"])]):
         target = site.icons() / f"research-{i}.svg"
         if not target.exists():
             target.write_bytes((drawing(i, folder, site).read_text(encoding="utf8").strip() + "\r\n").encode("utf8"))
             print("copied", target)
     mark = "\n# Newest first."
     assert site.text.count(mark) == 1, "the comment before the finished projects was not found"
-    site.write(site.text.replace(mark, block(p) + mark))
-    print(f"{p['id']} is now a current project. Use  highlight  to show it among the three cards")
+    site.write(site.text.replace(mark, (block_listed(p) if listed else block(p)) + mark))
+    print(f"{p['id']} is now in the list of current projects. " + ("Its panel is not written yet" if listed else "Use  highlight  to show it among the three cards"))
 
 
 def highlight(ids, site):
@@ -272,6 +292,10 @@ def highlight(ids, site):
     missing = [i for i in ids if not site.project(i)]
     if missing:
         sys.exit(f"{missing} are not current projects, see  list")
+    for i in ids:
+        lack = [k for k in FIELDS if not site.project(i).get(k)]
+        if lack:
+            sys.exit(f"{i} cannot be featured yet, write first {', '.join(lack)}")
     site.write(re.sub(r"(?m)^highlighted: \[[^\]]*\]", f"highlighted: [{', '.join(ids)}]", site.text, count=1))
 
 
@@ -318,7 +342,7 @@ if __name__ == "__main__":
         close(o.id, o.role, o.grant, site)
     else:
         p, folder = load(o.project, site)
-        report(p, folder, site)
+        report(p, folder, site, listed=o.do == "add" and not p.get("steps"))
         if o.do == "figure":
             figure(p, folder, site, o.out, o.cards, o.color)
         elif o.do == "add":

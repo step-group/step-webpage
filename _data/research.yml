@@ -34,11 +34,11 @@ stages:
     color: "#299985"
     text: "We evaluate the environmental impact and the cost of the solvent and the process, so that a greener solvent also means a more sustainable process."
 
-# The three projects shown on the Research and Home pages, in this order. To rotate them, change the ids.
+# The three featured projects of the Research and Home pages, in this order. To rotate them, change the ids.
 highlighted: [co2, aro, bio]
 highlight_colors: ["#009386", "#0073b1", "#004a73"]    # first, second and third place
 
-# All current projects. Those that are not highlighted appear in a short list on the Research page.
+# All current projects. Those that are not highlighted appear in the list "Current projects" of the Research page, newest first.
 # "stages" lists the icons of the stages that the project uses.
 current:
   - id: co2
@@ -86,6 +86,49 @@ current:
       - { icon: enz, title: "Protect the enzyme", text: "Docking and molecular dynamics show how the liquid affects the protein." }
       - { icon: kin, title: "Measure the reaction", text: "Kinetics and equilibrium at different concentrations and water contents." }
       - { icon: sep, title: "Recover the product", text: "A two-phase system optimized for the downstream process." }
+  # The projects below are only in the list "Current projects". The page shows title, grant, period, member and role.
+  # The other lines are notes for the day one of them is featured. Then add icon, stages, collaborators, text and steps
+  # (see agents/step-projects/references/spec.md) and put its id in "highlighted".
+  - id: pep
+    short: "Antimicrobial peptides"
+    title: "The paradox of antimicrobial peptides and why they fail in physiological environments"
+    title_es: "La paradoja de los péptidos antimicrobianos: ¿por qué fallan en entornos fisiológicos?"
+    grant: Avanza UC AV25006
+    period: 2026 to 2027
+    member: Nicolás Gajardo-Parra
+    role: Co-Investigator
+    source: CV of Nicolás Gajardo-Parra, December 2026
+  - id: viti
+    short: "VitiScience"
+    title: "VitiScience Research and Innovation Center"
+    title_es: "Centro de Investigación e Innovación VitiScience"
+    grant: ANID Applied Research Centers CIA250013
+    period: 2025 to 2030
+    member: Nicolás Gajardo-Parra
+    role: Adjunct Researcher
+    partners: Universidad de Talca, Universidad de La Frontera, Instituto de Investigaciones Agropecuarias, Centro de Estudios Avanzados en Fruticultura
+    notes: "Led by Pontificia Universidad Católica de Chile. Applied solutions for producers of table grapes and wine."
+    links: ["https://vinacyt.com/en/noticia/innovation/center-for-research-and-innovation-welcomes-vitiscience/"]
+    source: CV of Nicolás Gajardo-Parra, December 2026. Partners and notes from the link
+  - id: creas
+    short: "Healthy foods, CREAS"
+    title: "Regional Center for Studies in Healthy Foods (CREAS)"
+    title_es: "Centro Regional de Estudios en Alimentos Saludables"
+    grant: ANID Technology Centers for Innovation CTI250006
+    period: 2025 to 2030
+    member: Nicolás Gajardo-Parra
+    role: Adjunct Researcher
+    source: CV of Nicolás Gajardo-Parra, December 2026
+  - id: lube
+    short: "Enzymatic biolubricants"
+    title: "Enzymatic synthesis of a biolubricant using biomass derivatives as raw material"
+    grant: Fondecyt Regular 1240318
+    period: 2024 to 2027
+    investigator: Nadia Guajardo
+    member: Nicolás Gajardo-Parra
+    role: Co-Investigator
+    links: ["https://fing.utem.cl/2024/01/22/conoce-los-proyectos-fondecyt-adjudicados-recientemente-por-utem/"]
+    source: CV of Nicolás Gajardo-Parra, December 2026. Investigator from the link
 
 # Newest first. The page shows the first five and opens the rest with a button.
 finished:
