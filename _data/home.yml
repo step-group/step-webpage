@@ -1,0 +1,11 @@
+# Texts of the Home page. The stages and projects come from _data/research.yml, the numbers from
+# _data/publications.yml and _data/scopus_stats.yml, and the news from _data/news.yml.
+
+title: We design greener separations, from the molecule to the process
+intro: We are a research group at Pontificia Universidad Católica de Chile that combines experiments, thermodynamics and simulation to select greener solvents and design sustainable separation processes.
+
+route_title: How we look for the answers
+route_text: We combine experiments, thermodynamics and simulation, and every project follows this route in full or in part. We first study how molecules interact and predict which solvents to test. We then measure them in the laboratory, design the process and evaluate its cost and environmental impact.
+
+work_title: What we are working on
+join_text: Join us as a student, intern or postdoctoral researcher

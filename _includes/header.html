@@ -1,27 +1,12 @@
-<div class="navbar navbar-default navbar-fixed-top" role="navigation">
-  <div class="container-fluid">
-	<div class="navbar-header">
-	  <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1" aria-expanded="false">
-		<span class="sr-only">Toggle navigation</span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-	  </button>
-	<a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/" style="display: flex; align-items: center;">
-		<img src="{{ site.url }}{{ site.baseurl }}/images/logopic/STEP-2.png" style="width: 200px; margin-right: -10px; margin-top: 25px" alt="STEP Laboratory logo">
-		 Research Laboratory
-		<br>
-	</a>
-	</div>
-	<div class="collapse navbar-collapse" id="navbar-collapse-1">
-	  <ul class="nav navbar-nav navbar-right">
-		<li class="nav-item {% if page.permalink == '/' %}active {% endif %}"><a href="{{ site.url }}{{ site.baseurl }}/">Home</a></li>
-		<li class="nav-item {% if page.permalink == '/people' %}active {% endif %}"><a href="{{ site.url }}{{ site.baseurl }}/people">People</a></li>
-		<li class="nav-item {% if page.permalink == '/research' %}active {% endif %}"><a href="{{ site.url }}{{ site.baseurl }}/research">Research</a></li>
-		<li class="nav-item {% if page.permalink == '/publications' %}active {% endif %}"><a href="{{ site.url }}{{ site.baseurl }}/publications">Publications</a></li>
-		<li class="nav-item {% if page.permalink == '/positions' %}active {% endif %}"><a href="{{ site.url }}{{ site.baseurl }}/positions">Positions</a></li>
-		<li class="nav-item"><a href="{{ site.app_url }}/app/login">Intranet</a></li>
-	  </ul>
-	</div>
+{% assign root = site.url | append: site.baseurl %}
+{% assign menu = "Home,/,#00a56a;People,/people,#009386;Research,/research,#0083a0;Publications,/publications,#0073b1;Positions,/positions,#004a73" | split: ";" %}
+<header id="site-header">
+  <div class="site-w">
+    <a class="site-brand" href="{{ root }}/"><img src="{{ root }}/images/logopic/step-logo.png" alt="STEP" width="135" height="52"><span>Research<br>Laboratory</span></a>
+    <button type="button" id="site-menu" aria-expanded="false" aria-controls="site-nav"><i></i>Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      {% for entry in menu %}{% assign item = entry | split: "," %}<a href="{{ root }}{{ item[1] }}" style="--c:{{ item[2] }}"{% if page.permalink == item[1] %} class="on" aria-current="page"{% endif %}>{{ item[0] }}</a>
+      {% endfor %}<a class="site-intranet" href="{{ site.app_url }}/app/login" style="--c:#299985">Intranet</a>
+    </nav>
   </div>
-</div>
+</header>

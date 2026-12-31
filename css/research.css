@@ -107,8 +107,6 @@
   .rs-project li:not(:last-child)::after { top: 78px; bottom: -20px; left: 36px; width: 0; border-top: 0; border-left: 6px solid color-mix(in srgb, var(--c) 40%, #fff); }
   .rs-finished li { grid-template-columns: minmax(0, 1fr); }
 }
-/* The fixed menu is taller on phones */
-@media (max-width: 767px) { #research { padding-top: 80px; } #research section, .rs-panel { scroll-margin-top: 140px; } }
 @media (max-width: 600px) {
   #research .rs-text { text-align: left; }
   .rs-route .ill { width: 98px; height: 98px; }

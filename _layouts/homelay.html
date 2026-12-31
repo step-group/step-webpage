@@ -1,11 +1,18 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
 
-  {% include carousel.html %}
-  <div id="homeid" class="col-sm-8">
-	{{ content }}
-  </div>
-  <div id="newsid" class="col-sm-4" >
-	{% include news.html %}
-  </div>
+  {% include head.html %}
+
+  <body>
+
+    {% include header.html %}
+
+    <main id="home">
+      {{ content }}
+    </main>
+
+    {% include footer.html %}
+
+  </body>
+
+</html>

@@ -1,0 +1,88 @@
+---
+title: "STEP Research Laboratory"
+layout: homelay
+excerpt: "STEP Research Laboratory"
+sitemap: false
+permalink: /
+---
+{% assign home = site.data.home %}{% assign research = site.data.research %}{% assign root = site.url | append: site.baseurl %}
+{% assign pubs = site.data.publications %}{% assign stats = site.data.scopus_stats %}{% assign years = stats.citations_by_year %}
+{% assign max_pub = 1 %}{% assign max_cit = 1 %}
+{% for y in years %}{% assign n = pubs | where: "year", y.year | size %}{% if n > max_pub %}{% assign max_pub = n %}{% endif %}{% if y.count > max_cit %}{% assign max_cit = y.count %}{% endif %}{% endfor %}
+<link rel="stylesheet" href="{{ root }}/css/home.css">
+{% include icons/defs.svg %}
+
+<section class="hm-hero">
+  <div class="site-w">
+    <h1>{{ home.title }}</h1>
+    <div>
+      <p>{{ home.intro }}</p>
+      <div class="hm-buttons"><a class="hm-main" href="{{ root }}/research">Explore our research</a><a href="{{ root }}/people">Meet the team</a></div>
+    </div>
+  </div>
+</section>
+<div class="step-line"></div>
+
+<section class="site-w">
+  <h2>{{ home.route_title }}</h2><div class="step-mini"></div>
+  <p class="hm-text">{{ home.route_text }}</p>
+  <div class="hm-stages">
+    {% for s in research.stages %}<a href="{{ root }}/research" style="--c:{{ s.color }}">{% include icons/research-{{ s.icon }}.svg %}{{ s.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="hm-band">
+  <div class="site-w">
+    <h2>{{ home.work_title }}</h2><div class="step-mini"></div>
+    <div class="hm-tiles">
+      {% for p in research.current %}<a class="hm-project" href="{{ root }}/research#project-{{ p.id }}" style="--c:{{ p.color }}">{% include icons/research-{{ p.icon }}.svg %}<span><b>{{ p.short }}</b><small>{{ p.grant }}<br>{{ p.period }}</small></span></a>
+      {% endfor %}
+
+      <div class="hm-stats" id="hm-stats">
+        <div data-stat="publications">
+          <div><div class="hm-num">{{ pubs | size }}</div><div class="hm-label">publications</div></div>
+          <div>
+            <div class="hm-bars hm-chart" role="img" aria-label="Publications per year, {{ years.first.year }} to {{ years.last.year }}">{% for y in years %}{% assign n = pubs | where: "year", y.year | size %}{% assign tone = forloop.index0 | times: 6 | divided_by: forloop.length %}<i class="t{{ tone }}" data-year="{{ y.year }}" data-n="{{ n }}" style="--i:{{ forloop.index0 }};--h:{{ n | times: 100.0 | divided_by: max_pub | round: 2 }}%"></i>{% endfor %}</div>
+            <div class="hm-axis"><span>{{ years.first.year }}</span><span>{{ years.last.year }}</span></div>
+          </div>
+        </div>
+        <div data-stat="citations">
+          <div><div class="hm-num">{{ stats.citations }}</div><div class="hm-label">citations</div></div>
+          <div>
+            <div class="hm-bars hm-chart" role="img" aria-label="Citations per year, {{ years.first.year }} to {{ years.last.year }}">{% for y in years %}{% assign tone = forloop.index0 | times: 6 | divided_by: forloop.length %}<i class="t{{ tone }}" data-year="{{ y.year }}" data-n="{{ y.count }}" style="--i:{{ forloop.index0 }};--h:{{ y.count | times: 100.0 | divided_by: max_cit | round: 2 }}%"></i>{% endfor %}</div>
+            <div class="hm-axis"><span>{{ years.first.year }}</span><span>{{ years.last.year }}</span></div>
+          </div>
+        </div>
+        <div data-stat="countries">
+          <div><div class="hm-num">{{ stats.partner_countries }}</div><div class="hm-label">partner countries</div></div>
+          <div class="hm-land hm-chart" role="img" aria-label="Papers with {% for c in stats.top_countries %}{{ c.name }} {{ c.count }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{% assign top = stats.top_countries.first.count %}{% for c in stats.top_countries %}<div class="t{{ forloop.index0 }}" data-country="{{ c.name }}" data-n="{{ c.count }}" style="--i:{{ forloop.index0 }};--w:{{ c.count | times: 100.0 | divided_by: top | round: 2 }}%"><span>{{ c.name }}</span><u></u></div>{% endfor %}</div>
+        </div>
+      </div>
+
+      {% assign latest = site.data.news.first %}
+      <div class="hm-news"><span class="hm-disc">{% include icons/grad.svg %}</span><h3>{{ latest.date }}</h3><div>{{ latest.headline | markdownify }}</div><a class="hm-go" href="{{ root }}/news">All news</a></div>
+      <a class="hm-join" href="{{ root }}/positions"><span class="hm-disc">{% include icons/under.svg %}</span><b>{{ home.join_text }}</b><span class="hm-go">See positions</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="site-w hm-two">
+  <div>
+    <h2>News</h2><div class="step-mini"></div>
+    <ul class="hm-list">
+      {% for a in site.data.news limit: 3 offset: 1 %}<li><b>{{ a.date }}</b><div>{{ a.headline | markdownify }}</div></li>
+      {% endfor %}
+    </ul>
+    <a class="hm-go" href="{{ root }}/news">All news</a>
+  </div>
+  <div>
+    <h2>Latest papers</h2><div class="step-mini"></div>
+    <ul class="hm-papers">
+      {% for p in pubs limit: 3 %}{% assign title = p.title | append: "@@" | remove: ".@@" | remove: "@@" %}<li><a href="{{ p.url | default: p.doi }}">{{ title }}<small>{{ p.journal }}, {{ p.year }}</small></a></li>
+      {% endfor %}
+    </ul>
+    <a class="hm-go" href="{{ root }}/publications">All publications</a>
+  </div>
+</section>
+<script src="{{ root }}/js/home.js"></script>

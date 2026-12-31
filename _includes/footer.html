@@ -1,39 +1,16 @@
-<!-- Your page content goes here -->
-<div id="footer">
-	<div class="panel-footer">
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-sm-8">
-					<!-- Left-hand side content -->
-					<p style="margin: 0px;">&copy 2025 STEP Laboratory.
-						<div style="line-height:50%;">
-							<br>
-						</div>
-						Site made with <a href="https://jekyllrb.com">Jekyll</a> and 
-						modified from the <a href="https://www.allanlab.org/aboutwebsite.html">Allan Lab</a>.
-					</p>
-				</div>
-				<!-- Add new column for social media icons -->
-				<div class="col-sm-4 text-right">
-					<!-- Social media icon links -->
-					<a href="mailto:rocanalesm@uc.cl" aria-label="Email"><i class="fas fa-envelope"
-							style="margin-right: 10px;"></i></a>
-					<a href="https://scholar.google.com/citations?hl=en&user=j2YSiZgAAAAJ&view_op=list_works&sortby=pubdate"
-						aria-label="Google Scholar"><i class="fab fa-google" style="margin-right: 10px;"></i></a>
-					<a href="https://github.com/step-group" aria-label="GitHub"><i class="fab fa-github"
-							style="margin-right: 10px;"></i></a>
-					<a href="https://www.instagram.com/step_inguc/" aria-label="Instagram"><i
-							class="fab fa-instagram"></i></a>
-					<div style="line-height:50%;">
-						<br>
-					</div>
-					<!-- Accessibility link -->
-					<a href="https://www.uc.cl/temas/accesibilidad/" aria-label="Accessibility">Accessibility</a>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-<script src="{{ site.url }}{{ site.baseurl }}/js/bootstrap.min.js"></script>
+{% assign root = site.url | append: site.baseurl %}
+<footer id="site-footer">
+  <div class="site-w">
+    <div>
+      <p>STEP Laboratory, Pontificia Universidad Católica de Chile</p>
+      <p><small>Site made with <a href="https://jekyllrb.com">Jekyll</a> and modified from the <a href="https://www.allanlab.org/aboutwebsite.html">Allan Lab</a>. <a href="https://www.uc.cl/temas/accesibilidad/">Accessibility</a></small></p>
+    </div>
+    <div class="site-links">
+      <a href="mailto:rocanalesm@uc.cl" aria-label="Email" title="Email">{% include icons/link-email.svg %}</a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;user=j2YSiZgAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" aria-label="Google Scholar" title="Google Scholar">{% include icons/link-scholar.svg %}</a>
+      <a href="https://github.com/step-group" aria-label="GitHub" title="GitHub">{% include icons/link-github.svg %}</a>
+      <a href="https://www.instagram.com/step_inguc/" aria-label="Instagram" title="Instagram">{% include icons/link-instagram.svg %}</a>
+    </div>
+  </div>
+</footer>
+<script src="{{ root }}/js/site.js"></script>

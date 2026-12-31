@@ -17,7 +17,7 @@ The platform has its own documentation: **[`app/README.md`](app/README.md)** (Re
 _data/          content as YAML — publications, people, news, themes
 _pages/         one file per page; permalink is set in the front matter
 _layouts/       page skeletons (homelay, gridlay, textlay, publications, team, research)
-_includes/      header, footer, carousel, news sidebar
+_includes/      header, footer, icons
 _sass/, css/    Bootstrap 3 styles
 images/         teampic/, carouselpic/, researchpic/, logopic/, grouppic/
 app/, api/      the lab platform — see their own READMEs
@@ -134,11 +134,11 @@ The home page shows the most recent items; `/news` shows all of them.
 
 The texts, steps, links and admission months are in `_data/positions.yml`. The icons are SVG files in `_includes/icons/`, and the contacts come from `_data/pis.yml`.
 
-### Research page and carousel
+### Research page and Home
 
 The Research texts, stages, current projects and finished projects are in `_data/research.yml`. The drawings are `_includes/icons/research-*.svg`. To close a project, move it from `current` to `finished` and remove its id from the stages.
 
-The home page carousel is declared by hand in `_includes/carousel.html`, with images in `images/carouselpic/`. Each slide is an image, a caption and a link to the paper. If you add or remove a slide, update the `<ol class="carousel-indicators">` list at the top of that file to match the number of slides.
+The Home texts are in `_data/home.yml`. Its stages and projects come from `_data/research.yml`, its numbers from `_data/publications.yml` and `_data/scopus_stats.yml`, and its news from `_data/news.yml` (newest first, the first one fills the news tile). The group photo is `images/homepic/group.jpg`. The header and footer of every page are `_includes/header.html` and `_includes/footer.html`, styled in `css/site.css`.
 
 ## Previewing locally
 
