@@ -31,7 +31,7 @@
 #     - metabolomics
 #     - data
 
-- number: 72
+- number: 75
   title: "Reactor engineering for the enzymatic synthesis of 5-hydroxymethylfurfural stearate in a batch bioreactor and a packed bed flow bioreactor"
   authors: Guajardo, N.; <b>Gajardo-Parra, N.F.</b>; Cea-Klapp, E.; <b>Canales, R.I.</b>; Lienqueo, M.E.; Sandoval, G.
   journal: Bioresources and Bioprocessing
@@ -44,6 +44,48 @@
   themes:
     - Biocatalysis
     - Process Simulation
+
+- number: 74
+  title: "Deep Eutectic Solvents: New Data for Properties and Applications"
+  authors: Held, C.; Ji, Y.; <b>Gajardo-Parra, N.F.</b>; Lei, Z.; Yu, G.
+  journal: Journal of Chemical and Engineering Data
+  volume: 71
+  issue: 11
+  pages: 4489-4491
+  year: 2026
+  url: 'https://doi.org/10.1021/acs.jced.6c00567'
+  doi: 'https://doi.org/10.1021/acs.jced.6c00567'
+  themes:
+    - Deep Eutectic Solvents
+    - Thermophysical Properties
+
+- number: 73
+  title: "Phase Equilibrium and Thermophysical Properties of 2-Phenylethanol Aqueous Mixtures with Organic Solvents"
+  authors: Llanes-Hernández, V.; Fleckenstein, M.; Ormazábal-Latorre, S.; Quinteros-Lama, H.; <b>Canales, R.I.</b>; <b>Gajardo-Parra, N.F.</b>
+  journal: Journal of Chemical and Engineering Data
+  volume: 71
+  issue: 9
+  pages: 3965-3976
+  year: 2026
+  url: 'https://doi.org/10.1021/acs.jced.6c00303'
+  doi: 'https://doi.org/10.1021/acs.jced.6c00303'
+  themes:
+    - Thermophysical Properties
+    - Thermodynamic Modeling
+
+- number: 72
+  title: "Pyrolysis-Oil Methoxyphenol Extraction: From Biobased Solvent Screening to Thermodynamic Modeling"
+  authors: Ormazábal-Latorre, S.; Cea-Klapp, E.; Fleckenstein, M.; <b>Gajardo-Parra, N.F.</b>; Giordano, A.; Sánchez-Monedero, A.; González, E.J.; González-Miquel, M.; <b>Canales, R.I.</b>
+  journal: Energy & Fuels
+  volume: 40
+  issue: 34
+  pages: 18970-18989
+  year: 2026
+  url: 'https://doi.org/10.1021/acs.energyfuels.6c02836'
+  doi: 'https://doi.org/10.1021/acs.energyfuels.6c02836'
+  themes:
+    - Bioseparations
+    - Thermodynamic Modeling
 
 - number: 71
   title: "Terpene-Based Eutectic Mixtures as Green Solvents for CO2 Capture: Experimental Characterization and Molecular Insights"
@@ -177,7 +219,8 @@
   title: "Effect of Trimethylamine-N-Oxide (TMAO) and Sorbitol on the Catalytic Activity of Candida boidinii Formate Dehydrogenase"
   authors: Perez-Erviti, J.; Almeida-Hernández, Y.; Mieres-Perez, J.; <b>Gajardo-Parra, N.F.</b>; Winter, R.; Held, C.; Sadowski, G.; Sanchez-Garcia, E.
   journal: ChemCatChem
-  volume: In press
+  volume: 17
+  issue: 11
   pages: e202401961
   year: 2025
   url: 'https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/cctc.202401961'
@@ -190,7 +233,7 @@
   title: "Use of Hansen solubility parameters to select supercritical carbon dioxide cosolvents for improved extraction selectivity: Case study on green tea decaffeination"
   authors: del Valle, J.M.; Cuellar, L.; <b>Canales, R.I.</b>; de la Fuente, J.; Núñez, G.A.
   journal: Journal of Food Engineering
-  volume: 369
+  volume: 396
   pages: 112538
   year: 2025
   url: 'https://www.sciencedirect.com/science/article/pii/S0260877425000731'
@@ -270,7 +313,7 @@
   journal: ChemSusChem
   volume: 18
   issue: 5
-  year: 2024
+  year: 2025
   pages: e202401414
   url: 'https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/cssc.202401414'
   doi: 'https://doi.org/10.1002/cssc.202401414'
@@ -285,6 +328,7 @@
   journal: Journal of Chemical and Engineering Data
   volume: 69
   issue: 11
+  pages: 4197-4205
   year: 2024
   url: 'https://pubs.acs.org/doi/10.1021/acs.jced.4c00448'
   doi: 'https://doi.org/10.1021/acs.jced.4c00448'
@@ -309,7 +353,7 @@
 - number: 52
   title: "Modulation of protein-saccharide interactions by deep-sea osmolytes under high pressure stress."
   authors: Oliva, R.; Ostermeier, L.; Jaworek, M.; Del Vecchio, P.; <b>Gajardo-Parra, N.F.</b>; Cea-Klapp, E.; Held, C.; Petracone, L.; Winter, R.
-  journal: International Jorunal of Biological Macromolecules
+  journal: International Journal of Biological Macromolecules
   volume: 255
   pages: 128119
   year: 2024
@@ -323,11 +367,11 @@
   title: "High-performance and low-cost electrochemical reactor for limestone decarbonation applied to clinker production – A validation at laboratory scale."
   authors: Martínez, N.P.; Troncoso P., F.; Gazzano, V.; Ramírez-Amaya, D.; González, M.; Navarrete, I.; <b>Canales, R.I.</b>; Dreyse, P.
   journal: Journal of Cleaner Production
-  volume: 69
-  pages: 4197-4205
+  volume: 468
+  pages: 143112
   year: 2024
-  url: 'https://www.sciencedirect.com/science/article/abs/pii/S0959652624001234'
-  doi: 'https://doi.org/10.1016/j.jclepro.2024.123456'
+  url: 'https://doi.org/10.1016/j.jclepro.2024.143112'
+  doi: 'https://doi.org/10.1016/j.jclepro.2024.143112'
   themes:
     - Catalysis
     - Process Simulation
@@ -410,8 +454,8 @@
   issue: 5
   pages: e18053
   year: 2023
-  url: 'https://pubs.rsc.org/en/content/articlelanding/2023/su/d2su00127f'
-  doi: 'https://doi.org/10.1039/D2SU00127F'
+  url: 'https://doi.org/10.1002/aic.18053'
+  doi: 'https://doi.org/10.1002/aic.18053'
   themes:
     - Deep Eutectic Solvents
     - Molecular Simulation
@@ -422,7 +466,8 @@
   authors: Meneses, L.; <b>Gajardo-Parra, N.F.</b>; Cea-Klapp, E.; Garrido, J.M; Held, C.; Duarte, A.R.; Paiva, A.
   journal: RSC Sustainability
   volume: 1
-  pages: 4
+  issue: 4
+  pages: 886-897
   year: 2023
   url: 'https://pubs.rsc.org/en/content/articlelanding/2023/su/d2su00127f'
   doi: 'https://doi.org/10.1039/D2SU00127F'
@@ -604,8 +649,9 @@
   title: "Osmolyte effect on enzymatic stability and reaction equilibrium of formate dehydrogenase."
   authors: <b>Gajardo-Parra, N.F.</b>; Afroki-Mantey, H.; Moreno, A.; Cea-Klapp, E.; Garrido, J.M.; Sadowski, G.; Held, C.
   journal: Physical Chemistry Chemical Physics
-  volume: 45
-  pages: 27930
+  volume: 24
+  issue: 45
+  pages: 27930-27939
   year: 2022
   url: 'https://pubs.rsc.org/en/content/articlelanding/2022/cp/d2cp04011e'
   doi: 'https://doi.org/10.1039/D2CP04011E'
@@ -686,9 +732,23 @@
     - Thermophysical Properties
 
 - number: 25
+  title: "Hydrogen bond donor and alcohol chain length effect on the physicochemical properties of choline chloride based deep eutectic solvents mixed with alcohols."
+  authors: Cotroneo-Figueroa, V.P.; <b>Gajardo-Parra, N.F.</b>; López-Porfiri, P.; Leiva, Á.; Gonzalez-Miquel, M.; Garrido, J.M.; <b>Canales, R.I.</b>
+  journal: Journal of Molecular Liquids
+  volume: 345
+  pages: 116986
+  year: 2022
+  url: 'https://www.sciencedirect.com/science/article/abs/pii/S0167732221017104'
+  doi: 'https://doi.org/10.1016/j.molliq.2021.116986'
+  themes:
+    - Deep Eutectic Solvents
+    - Thermophysical Properties
+    - Thermodynamic Modeling
+
+- number: 24
   title: "Boosting the kinetic efficiency of formate dehydrogenase by combining the effects of temperature, high pressure and co-solvent mixtures."
   authors: Jaworek, M.; <b>Gajardo-Parra, N.F.</b>; Sadowski, G.; Winter, R.; Held, C.
-  journal: Journal of Molecular Liquids
+  journal: "Colloids and Surfaces B: Biointerfaces"
   volume: 208
   pages: 112127
   year: 2021
@@ -698,7 +758,7 @@
     - Biocatalysis
     - Thermodynamic Modeling
 
-- number: 24
+- number: 23
   title: "Impact of deep eutectic solvents and their constituents on the aqueous solubility of phloroglucinol dihydrate."
   authors: <b>Gajardo-Parra, N.F.</b>; Do, H.T.; Yang, M.; Pérez-Correa, J.R.; Garrido, J.M.; Sadowski, G.; Held, C.; <b>Canales, R.I.</b>
   journal: Journal of Molecular Liquids
@@ -712,7 +772,7 @@
     - Thermodynamic Modeling
     - Molecular Simulation
 
-- number: 23
+- number: 22
   title: "Interfacial properties of hydrogen-methane system from inhomogeneous fluid theories."
   authors: Cea-Klapp, E.; Polishuk, I.; González-Barramuño, B.; <b>Canales, R.I.</b>; <b>Gajardo-Parra, N.F.</b>; Quinteros-Lama, H.; Garrido, J.M.
   journal: International Journal of Hydrogen Energy
@@ -720,26 +780,12 @@
   issue: 80
   pages: 39719–39727
   year: 2021
-  url: 'https://www.sciencedirect.com/science/article/abs/pii/S0360319921038416'
-  doi: 'https://doi.org/10.1016/j.ijhydene.2021.08.160'
+  url: 'https://doi.org/10.1016/j.ijhydene.2021.09.226'
+  doi: 'https://doi.org/10.1016/j.ijhydene.2021.09.226'
   themes:
     - Thermodynamic Modeling
     - Molecular Simulation
     - Thermophysical Properties
-
-- number: 22
-  title: "Hydrogen bond donor and alcohol chain length effect on the physicochemical properties of choline chloride based deep eutectic solvents mixed with alcohols."
-  authors: Cotroneo-Figueroa, V.P.; <b>Gajardo-Parra, N.F.</b>; López-Porfiri, P.; Leiva, Á.; Gonzalez-Miquel, M.; Garrido, J.M.; <b>Canales, R.I.</b>
-  journal: Journal of Molecular Liquids
-  volume: 336
-  pages: 116986
-  year: 2021
-  url: 'https://www.sciencedirect.com/science/article/abs/pii/S0167732221017104'
-  doi: 'https://doi.org/10.1016/j.molliq.2021.116986'
-  themes:
-    - Deep Eutectic Solvents
-    - Thermophysical Properties
-    - Thermodynamic Modeling
 
 - number: 21
   title: "Insights into hydrodeoxygenation of furfural and guaiacol mixture: experimental and theoretical studies."
@@ -984,12 +1030,12 @@
   title: "Liquid-liquid phase split in ionic liquid+toluene mixtures induced by CO2."
   authors: <b>Canales, R.I.</b>, Brennecke, J.F.
   journal: AIChE Journal
-  volume: 58
+  volume: 61
   issue: 9
-  pages: '2642-2653'
-  year: 2013
-  url: 'https://pubs.acs.org/doi/10.1021/je400542b'
-  doi: 'https://doi.org/10.1021/je400542b'
+  pages: '2968-2976'
+  year: 2015
+  url: 'https://doi.org/10.1002/aic.14850'
+  doi: 'https://doi.org/10.1002/aic.14850'
   themes:
     - Ionic Liquids
     - Thermodynamic Modeling
@@ -1014,7 +1060,7 @@
   title: "Solubility of nutraceutical carotenoid compounds in pure supercritical CO2 and modified with triolein or ethanol."
   authors: Araus, K.A., <b>Canales, R.I.</b>, Robert, P.S., del Valle, J.M., De La Fuente, J.C.
   journal: Journal of Biotechnology
-  volume: 15
+  volume: 150
   issue: null
   pages: 'S331-S332'
   year: 2011
