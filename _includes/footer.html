@@ -11,9 +11,12 @@
       <li><b>{{ pi.name }}</b><a href="mailto:{{ pi.email }}">{{ pi.email }}</a></li>
       {%- endfor %}
     </ul>
-    <div class="site-links">
-      <a href="https://github.com/step-group" aria-label="GitHub" title="GitHub">{% include icons/link-github.svg %}</a>
-      <a href="https://www.instagram.com/step_inguc/" aria-label="Instagram" title="Instagram">{% include icons/link-instagram.svg %}</a>
+    <div class="site-side">
+      <a class="site-join" href="{{ root }}/positions">Join us</a>
+      <div class="site-links">
+        <a href="https://github.com/step-group" aria-label="GitHub" title="GitHub">{% include icons/link-github.svg %}</a>
+        <a href="https://www.instagram.com/step_inguc/" aria-label="Instagram" title="Instagram">{% include icons/link-instagram.svg %}</a>
+      </div>
     </div>
     <small>© {{ site.time | date: "%Y" }} STEP Laboratory. Site made with <a href="https://jekyllrb.com">Jekyll</a> and modified from the <a href="https://www.allanlab.org/aboutwebsite.html">Allan Lab</a>. <a href="https://www.uc.cl/temas/accesibilidad/">Accessibility</a></small>
   </div>
