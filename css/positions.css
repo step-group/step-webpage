@@ -1,0 +1,99 @@
+/* Positions page only. Everything is scoped to #positions. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap");
+
+#positions {
+  --green: #00a56a; --teal: #009386; --cyan: #0083a0; --blue: #0073b1; --deep: #004a73; --jade: #299985;
+  --navy: #003c5b; --ink: #3b393a; --mute: #626066;
+  --line: linear-gradient(90deg, var(--green) 0 16.67%, var(--teal) 0 33.33%, var(--cyan) 0 50%, var(--blue) 0 66.67%, var(--deep) 0 83.33%, var(--jade) 0);
+  color: var(--ink);
+  font: 400 16px/1.55 "Plus Jakarta Sans", Calibri, sans-serif;
+  padding: 28px 0 56px;
+}
+#positions *, #positions *::before, #positions *::after { box-sizing: border-box; }
+#positions h1 { margin: 0; font: inherit; font-size: 36px; line-height: 1.15; }
+#positions h2 { margin: 0 0 9px; font: inherit; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+#positions h3 { margin: 0; font: inherit; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+#positions p { margin: 0; }
+#positions :focus:not(:focus-visible) { outline: none; }
+#positions :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+#positions .step-line { height: 8px; margin: 18px 0 28px; background: var(--line); }
+#positions .step-mini { width: 72px; height: 6px; margin-bottom: 18px; background: linear-gradient(90deg, var(--green) 0 25%, var(--teal) 0 50%, var(--blue) 0 75%, var(--navy) 0); }
+#positions .ps-text { text-align: justify; font-size: 16px; line-height: 1.6; }
+#positions .ps-lead { font-size: 18px; margin-bottom: 40px; }
+#positions .ill { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Choose a profile */
+.ps-who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+#positions .ps-who button {
+  display: flex; flex-direction: column; align-items: flex-start; padding: 18px 18px 20px; background: #fff;
+  border: 1.5px solid #d7e1e6; border-top: 8px solid var(--c); border-radius: 4px;
+  font: inherit; font-weight: 700; line-height: 1.3; text-align: left; color: var(--navy); cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.ps-who .ill { width: 112px; height: 112px; margin: 0 0 14px -4px; }
+.ps-who small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 400; color: var(--mute); }
+#positions .ps-who button:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); transform: translateY(-3px); }
+#positions .ps-who button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, #fff); }
+.ps-who .on small { color: var(--ink); }
+
+/* Steps of a profile */
+.ps-path { position: relative; margin: 34px 0 56px; padding: 34px 32px 28px; border-top: 8px solid var(--c); background: color-mix(in srgb, var(--c) 9%, #fff); }
+.ps-path.ready::before { content: ""; position: absolute; top: -22px; left: calc(12.5% + var(--at) * 25% - 14px); border: 14px solid transparent; border-top: 0; border-bottom-color: var(--c); }
+.ps-path[hidden], .ps-path.ready .ps-name { display: none; }
+#positions .ps-name { margin-bottom: 20px; }
+.ps-path ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 0; padding: 0; list-style: none; }
+.ps-path li { position: relative; animation: ps-in .45s backwards; animation-delay: calc(var(--i) * 120ms); }
+@keyframes ps-in { from { opacity: 0; transform: translateX(-14px); } }
+.ps-disc { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; margin-bottom: 18px; border: 4px solid var(--c); border-radius: 50%; background: #fff; }
+.ps-disc .ill { width: 66px; height: 66px; }
+.ps-disc b { position: absolute; left: -10px; top: -8px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 3px solid #fff; border-radius: 50%; background: var(--c); color: #fff; font-size: 20px; font-weight: 800; }
+.ps-path li:not(:last-child)::after { content: ""; position: absolute; top: 49px; left: 104px; width: calc(100% - 78px); border-top: 6px solid color-mix(in srgb, var(--c) 40%, #fff); }
+#positions .ps-path p { margin: 6px 0 4px; font-size: 15px; }
+#positions .ps-go { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 15px; font-weight: 700; color: #00665d; text-decoration: none; }
+.ps-go::after { content: "\2192"; transition: transform .15s; }
+.ps-go:hover::after { transform: translateX(4px); }
+.ps-extra { margin-top: 24px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--c) 22%, #fff); }
+#positions .ps-extra h3 { font-size: 16.5px; margin-bottom: 8px; }
+.ps-cal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; max-width: 520px; margin-bottom: 8px; }
+.ps-cal i { padding: 7px 0; border-radius: 5px; background: #fff; color: var(--mute); font-size: 12.5px; font-style: normal; text-align: center; }
+.ps-cal .on { background: var(--c); color: #fff; font-weight: 700; }
+
+/* Areas of work */
+.ps-areas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; margin: 22px 0 14px; }
+.ps-areas > div { padding: 20px 18px 0 0; border-top: 8px solid var(--c); font-size: 14px; line-height: 1.45; }
+.ps-areas svg { display: block; width: 84px; height: 84px; margin-bottom: 12px; color: var(--c); }
+#positions .ps-areas h3 { margin-bottom: 5px; font-size: 16px; }
+#positions .ps-more { margin-bottom: 52px; }
+
+/* Contact */
+.ps-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 22px 26px; background: linear-gradient(#f1f7f8, #f1f7f8) top / 100% calc(100% - 8px) no-repeat, var(--line); padding-bottom: 30px; scroll-margin-top: 110px; }
+#positions .ps-contact h2 { flex: 1 1 150px; margin: 0; font-size: 19px; }
+#positions .ps-contact a { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.3; color: var(--navy); text-decoration: none; }
+#positions .ps-contact a:hover b { text-decoration: underline; }
+#positions .ps-contact img { width: 58px; height: 58px; margin: 0; border-radius: 50%; object-fit: cover; }
+.ps-contact small { display: block; font-size: 13.5px; color: #00665d; }
+
+@media (max-width: 900px) {
+  .ps-who { grid-template-columns: 1fr 1fr; }
+  .ps-areas { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .ps-path.ready::before { display: none; }
+  .ps-path ol { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ps-path li { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; }
+  .ps-disc { grid-row: 1 / 9; margin: 0; }
+  .ps-path li:not(:last-child)::after { top: 104px; bottom: -22px; left: 49px; width: 0; border-top: 0; border-left: 6px solid color-mix(in srgb, var(--c) 40%, #fff); }
+}
+/* The fixed menu is taller on phones */
+@media (max-width: 767px) { #positions { padding-top: 80px; } .ps-contact { scroll-margin-top: 140px; } }
+@media (max-width: 600px) {
+  #positions .ps-text { text-align: left; }
+  .ps-who { gap: 12px; }
+  #positions .ps-who button { padding: 12px 12px 14px; font-size: 15px; }
+  .ps-who .ill { width: 88px; height: 88px; }
+  .ps-path { margin-top: 24px; padding: 24px 16px; }
+  .ps-path li { grid-template-columns: 78px minmax(0, 1fr); column-gap: 14px; }
+  .ps-disc { width: 78px; height: 78px; }
+  .ps-disc .ill { width: 50px; height: 50px; }
+  .ps-disc b { width: 32px; height: 32px; font-size: 16px; }
+  .ps-path li:not(:last-child)::after { top: 78px; left: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { #positions *, #positions *::after { animation: none !important; transition: none !important; } }

@@ -1,0 +1,60 @@
+---
+title: "STEP Research Laboratory - Positions"
+layout: textlay
+excerpt: "Positions"
+sitemap: false
+permalink: /positions
+---
+{% assign data = site.data.positions %}{% assign root = site.url | append: site.baseurl %}
+<link rel="stylesheet" href="{{ root }}/css/positions.css">
+{% include icons/defs.svg %}
+<div id="positions">
+  <h1>Positions</h1>
+  <div class="step-line"></div>
+  <p class="ps-text ps-lead">{{ data.intro }}</p>
+
+  <h2>I am interested as</h2>
+  <div class="step-mini"></div>
+  <div class="ps-who">
+    {% for p in data.profiles %}<button type="button" data-profile="{{ forloop.index0 }}" aria-controls="profile-{{ forloop.index0 }}" style="--c:{{ p.color }}">{% include icons/{{ p.icon }}.svg %}<span>{{ p.name }}</span><small>{{ p.note }}</small></button>
+    {% endfor %}
+  </div>
+
+  {% for p in data.profiles %}
+  <section class="ps-path" id="profile-{{ forloop.index0 }}" style="--c:{{ p.color }};--at:{{ forloop.index0 }}">
+    <h3 class="ps-name">{{ p.name }}</h3>
+    <ol>
+      {% for s in p.steps %}
+      <li style="--i:{{ forloop.index0 }}">
+        <div class="ps-disc">{% include icons/step-{{ s.icon }}.svg %}<b aria-hidden="true">{{ forloop.index }}</b></div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+        {% if s.url %}{% assign start = s.url | slice: 0, 1 %}<a class="ps-go" href="{% if start == "/" %}{{ root }}{% endif %}{{ s.url }}">{{ s.link }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% if p.admissions %}{% assign months = "J,F,M,A,M,J,J,A,S,O,N,D" | split: "," %}
+    <div class="ps-extra">
+      <h3>{{ p.admissions.title }}</h3>
+      <div class="ps-cal" aria-hidden="true">{% for m in months %}<i{% if p.admissions.months contains forloop.index %} class="on"{% endif %}>{{ m }}</i>{% endfor %}</div>
+      <p>{{ p.admissions.note }}</p>
+    </div>{% endif %}
+  </section>
+  {% endfor %}
+
+  <h2>How we work</h2>
+  <div class="step-mini"></div>
+  <p class="ps-text">{{ data.areas_intro }}</p>
+  <div class="ps-areas">
+    {% for a in data.areas %}<div style="--c:{{ a.color }}">{% include icons/area-{{ a.icon }}.svg %}<h3>{{ a.name }}</h3>{{ a.text }}</div>
+    {% endfor %}
+  </div>
+  <p class="ps-more"><a class="ps-go" href="{{ root }}/research">See our research projects</a></p>
+
+  <div class="ps-contact" id="contact">
+    <h2>Write to a principal investigator</h2>
+    {% for m in site.data.pis %}<a href="mailto:{{ m.email }}"><img src="{{ root }}/images/teampic/{{ m.photo }}" alt=""><span><b>{{ m.name }}</b><small>{{ m.email }}</small></span></a>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ root }}/js/positions.js"></script>

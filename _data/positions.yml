@@ -1,0 +1,95 @@
+# Texts of the Positions page. Icons are the files in _includes/icons/.
+# Colors follow the STEP line.
+
+intro: We study and develop separation processes for the chemical, food and biotechnology industries. We combine experiments, thermodynamics and simulation to understand how molecules behave, and we use that knowledge to select greener solvents and design more sustainable processes. We welcome people with diverse backgrounds and interests. Choose your profile to join us.
+
+profiles:
+  - name: UC undergraduates
+    note: IPRE research program
+    icon: under
+    color: "#00a56a"
+    steps:
+      - icon: explore
+        title: Explore our work
+        text: Find the projects and recent papers that interest you.
+        link: Research projects
+        url: /research
+      - icon: mail
+        title: Write to a graduate student
+        text: Contact the student whose topic you like, for example the first author of a recent paper.
+        link: Meet the team
+        url: /people
+      - icon: portal
+        title: Find the opening
+        text: We announce research opportunities for UC students in Gestión IPRE.
+        link: Gestión IPRE
+        url: https://gestionipre.investigacion.ing.uc.cl/
+
+  - name: International undergraduates
+    note: Research internships
+    icon: inter
+    color: "#0083a0"
+    steps:
+      - icon: explore
+        title: Explore our work
+        text: Find the projects and recent papers that interest you.
+        link: Research projects
+        url: /research
+      - icon: mail
+        title: Write to an investigator
+        text: Contact the principal investigators directly. We are always open to international interns.
+        link: Write to us
+        url: "#contact"
+
+  - name: Master's and doctoral students
+    note: UC School of Engineering
+    icon: grad
+    color: "#0073b1"
+    steps:
+      - icon: talk
+        title: Arrange an interview
+        text: Write to an investigator before you apply, to find a research topic of mutual interest.
+        link: Write to us
+        url: "#contact"
+      - icon: fund
+        title: Look for funding
+        text: A national or international scholarship, such as ANID, is desirable. Ask us about alternatives.
+        link: ANID scholarships
+        url: https://anid.cl/capital-humano-2/doctorado-nacional/
+      - icon: form
+        title: Apply to the program
+        text: Apply through the Graduate Department. Admissions are normally in May and October.
+        link: Graduate Department
+        url: https://postgrado.ing.uc.cl/
+    admissions:
+      title: Admissions, normally in May and October
+      months: [5, 10]
+      note: Places depend on project funding. Spanish is desirable, because lessons are mainly in Spanish.
+
+  - name: Postdoctoral researchers
+    note: Open calls and Fondecyt
+    icon: post
+    color: "#004a73"
+    steps:
+      - icon: call
+        title: Check for open calls
+        text: We announce the positions we are recruiting for on this page.
+      - icon: cv
+        title: Send us your profile
+        text: Include your CV and a brief statement of your research interests and background.
+        link: Write to us
+        url: "#contact"
+      - icon: sponsor
+        title: Apply with our support
+        text: With no open call, we keep your materials and may sponsor you for Fondecyt.
+        link: Fondecyt Postdoctoral
+        url: https://anid.cl/proyectos-de-investigacion/fondecyt-postdoctorado/
+
+areas_intro: These are the main areas of the laboratory. Our projects connect them, from the behavior of molecules in a solvent to the design of a separation process.
+
+areas:
+  - { icon: exp, color: "#00a56a", name: Experiments, text: "Solubility, density, viscosity and phase equilibrium measurements." }
+  - { icon: mod, color: "#009386", name: Thermodynamic modeling, text: "PC-SAFT and COSMO-RS to predict properties and select solvents." }
+  - { icon: md, color: "#0083a0", name: Molecular dynamics, text: "Interactions between solvents, solutes and proteins." }
+  - { icon: ext, color: "#0073b1", name: Extraction, text: "Bioactive compounds, aromas and proteins with greener solvents." }
+  - { icon: pro, color: "#004a73", name: Process simulation, text: "Design and evaluation of separation units in Aspen Plus." }

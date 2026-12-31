@@ -130,6 +130,10 @@ To add a theme, append a `name` to `_data/research_themes.yml` (the publications
 
 The home page shows the most recent items; `/news` shows all of them.
 
+### Positions page
+
+The texts, steps, links and admission months are in `_data/positions.yml`. The icons are SVG files in `_includes/icons/`, and the contacts come from `_data/pis.yml`.
+
 ### Research page and carousel
 
 `_pages/research.md` is written directly in Markdown and HTML — project descriptions, grant numbers, funding periods and the finished-projects list. Figures live in `images/researchpic/`.
