@@ -155,20 +155,19 @@ current:
     notes: "Releases oxygen and captures CO<sub>2</sub> in confined spaces."
     links: ["https://quimica.uc.cl/en/noticias/siremacar-innovacion-desde-la-uc-para-la-seguridad-en-ambientes-cerrados-con-liberacion-de-oxigeno-y-captura-de-co/"]
     source: CV of Roberto Canales, received in December 2026. Director and partners from the link
-  # Awarded and not started. Remove the # of these lines in April 2027 to show it in the list.
-  # - id: foto
-  #   short: "Photography from vineyard residue"
-  #   title: "From vineyard residue to photographic image, with bio-based reducing agents for black-and-white reversal processing"
-  #   grant: Avanza UC AV26339
-  #   period: 2027 to 2028
-  #   dates: April 2027 to October 2028
-  #   investigator: Carolina Larrea and Cristian Galaz
-  #   member: Roberto Canales
-  #   role: Responsible Investigator
-  #   collaborators: Marcela Moncada
-  #   partners: Viña Undurraga, Viñedos Emiliana, Universidade Estadual de Campinas, Università di Bologna
-  #   notes: "Photographic developing agents formulated from the phenolic fraction of Chilean winery residues."
-  #   source: CV of Roberto Canales, received in December 2026
+  - id: foto
+    short: "Photography from vineyard residue"
+    title: "From vineyard residue to photographic image, with bio-based reducing agents for black-and-white reversal processing"
+    grant: Avanza UC AV26339
+    period: 2027 to 2028
+    dates: April 2027 to October 2028
+    investigator: Carolina Larrea and Cristian Galaz
+    member: Roberto Canales
+    role: Responsible Investigator
+    collaborators: Marcela Moncada
+    partners: Viña Undurraga, Viñedos Emiliana, Universidade Estadual de Campinas, Università di Bologna
+    notes: "Photographic developing agents formulated from the phenolic fraction of Chilean winery residues."
+    source: CV of Roberto Canales, received in December 2026
 
 # Newest first. The page shows the first five and opens the rest with a button.
 finished:
@@ -186,10 +185,6 @@ finished:
     title: "Development of protein and carbohydrate-enriched extracts from Chilean algae"
     grant: Concurso Piloto RCER
     role: Principal Investigator
-  - years: "2023"
-    title: "Computational screening, experiments and multicriteria selection of solvents for the recovery and purification of molecules from bio-oil"
-    grant: Seed Fund ING UC
-    role: Principal Investigator
   - years: "2022–2026"
     title: "Upgrading of lignin-derived compounds in a one-pot process with in-situ produced H<sub>2</sub> over Re and Mo carbides supported on carbon-based materials"
     grant: Fondecyt Regular 1220763
@@ -198,6 +193,10 @@ finished:
     title: "Supercritical extraction of plant flavonoids using aqueous-ethanol-modified carbon dioxide"
     grant: Fondecyt Regular 1221451
     role: Co-Investigator
+  - years: "2022–2024"
+    title: "Computational screening, experiments and multicriteria selection of solvents for the recovery and purification of molecules from bio-oil"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
   - years: "2022–2023"
     title: "New method for manufacturing Portland cement that reduces CO<sub>2</sub> emissions and generates green hydrogen as a byproduct"
     grant: FONDEF IDeA I+D ID21I10323
@@ -211,13 +210,14 @@ finished:
     grant: Fondecyt Regular 1211209
     role: Co-Investigator
   - years: "2021–2023"
-    title: "Millennium Nucleus on Catalytic Processes towards Sustainable Chemistry"
+    title: "Millennium Nucleus on Catalytic Processes towards Sustainable Chemistry, second stage"
     grant: Millennium Nucleus
     role: Adjunct Researcher
-  - years: "2021–2022"
-    title: "Carbon and metal hybrid catalysts for upgrading of biomass derivatives at the liquid-liquid interface in water and oil emulsions"
-    grant: Fondecyt Regular 1180982
-    role: Co-Investigator
+  - years: "2021–2023"
+    title: "Green Chemical Engineering Network towards Upscaling Sustainable Processes (Greenering)"
+    grant: COST Action CA18224
+    member: Roberto Canales
+    role: International Partner
   - years: "2021"
     title: "Extraction of 5-hydroxymethylfurfural from ionic liquids using CO<sub>2</sub>"
     grant: Seed Fund ING UC
@@ -226,6 +226,21 @@ finished:
     title: "Strategies for predicting and validating the in-situ liquid-liquid extraction of β-ionone from water"
     grant: Seed Fund ING UC
     role: Principal Investigator
+  - years: "2018–2022"
+    title: "Carbon and metal hybrid catalysts for upgrading of biomass derivatives at the liquid-liquid interface in water and oil emulsions"
+    grant: Fondecyt Regular 1180982
+    role: Co-Investigator
+  - years: "2018–2022"
+    title: "Efficient and environmentally friendly processes for the production of safe and bioactive phlorotannin extracts from Chilean seaweeds"
+    grant: Fondecyt Regular 1180571
+    member: Roberto Canales
+    role: Co-Investigator
+    investigator: José Ricardo Pérez Correa
+  - years: "2018–2021"
+    title: "Millennium Nucleus on Catalytic Processes towards Sustainable Chemistry, first stage"
+    grant: Millennium Nucleus
+    member: Roberto Canales
+    role: Young Researcher
   - years: "2017–2019"
     title: "Transport properties and phase equilibria of aqueous mixtures of deep eutectic solvents for polyphenols extraction"
     grant: International Networks PCI REDI170207
