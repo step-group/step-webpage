@@ -1,0 +1,146 @@
+# Texts of the Research page. Icons are the files _includes/icons/research-*.svg.
+# Texts accept HTML, for example CO<sub>2</sub>.
+
+intro: We design efficient and sustainable separation processes for the chemical, food and biotechnology industries. We start with the interactions between molecules, select the solvent and evaluate the complete process.
+
+route_intro: Every project follows this route, in full or in part. Choose a stage to see what we do there and which projects use it.
+
+# The first three stages are the liquid system design and the last three the process design.
+# "projects" lists the ids of the current projects that use each stage.
+stages:
+  - name: Molecular structure
+    icon: mol
+    color: "#00a56a"
+    text: "We describe how the molecules of a mixture interact, using charge distributions from quantum chemistry and molecular dynamics simulations. This explains why a solvent dissolves a solute or keeps an enzyme stable."
+    projects: [co2, aro, bio]
+  - name: Physical properties
+    icon: prop
+    color: "#009386"
+    text: "We measure and model density, viscosity, surface tension and water activity. These data validate our models and decide whether a solvent can be used in real equipment."
+    projects: [aro, bio]
+  - name: Equilibrium modeling
+    icon: eq
+    color: "#0083a0"
+    text: "We predict phase equilibria and solubility with COSMO-RS and PC-SAFT. The models let us screen many solvents on the computer and take only the best candidates to the laboratory."
+    projects: [co2, aro, bio]
+  - name: Separation process
+    icon: sep
+    color: "#0073b1"
+    text: "We test the selected solvents in extraction, absorption and membrane units, often with deep eutectic solvents and ionic liquids as greener alternatives to organic solvents."
+    projects: [co2, aro, bio]
+  - name: Process simulation
+    icon: sim
+    color: "#004a73"
+    text: "We build the complete process in Aspen Plus to calculate its energy demand and compare separation sequences before scaling up."
+    projects: [co2, aro]
+  - name: Life cycle assessment
+    icon: lca
+    color: "#299985"
+    text: "We evaluate the environmental impact and the cost of the solvent and the process, so that a greener solvent also means a more sustainable process."
+    projects: [co2]
+
+current:
+  - id: co2
+    short: "CO<sub>2</sub> capture and conversion"
+    title: "CO<sub>2</sub> capture and its conversion into high-value chemicals with green H<sub>2</sub>"
+    icon: co2
+    color: "#009386"
+    grant: Anillo ACT240050
+    period: 2024 to 2027
+    investigator: Roberto Canales
+    collaborators: Elodie Blanco, Néstor Escalona, Nicolás Gajardo-Parra
+    text: "Industrial emissions are among the hardest to reduce in Chile's path to carbon neutrality by 2050. We design deep eutectic solvents that capture CO<sub>2</sub> from post-combustion gases and release it to be used again. The captured CO<sub>2</sub> reacts with green hydrogen to produce methanol and hydrocarbons."
+    steps:
+      - { icon: mol, title: "Design the absorbent", text: "Functionalized deep eutectic solvents, as liquids or encapsulated." }
+      - { icon: co2, title: "Capture CO<sub>2</sub>", text: "Repeated capture and release cycles with the same solvent." }
+      - { icon: react, title: "Convert it with H<sub>2</sub>", text: "NiGa/CeO<sub>x</sub> catalysts for methanol and graphene oxides for hydrocarbons." }
+      - { icon: lca, title: "Evaluate the process", text: "Process design, techno-economic analysis and life cycle assessment." }
+      - { icon: proto, title: "Build a prototype", text: "Coupled capture and conversion at laboratory scale, to reach TRL 4." }
+  - id: aro
+    short: "Natural aromas by fermentation"
+    title: "In-situ product removal of aromas produced by fermentation"
+    icon: aro
+    color: "#0073b1"
+    grant: Fondecyt 1240931
+    period: 2024 to 2028
+    investigator: Roberto Canales
+    collaborators: René Cabezas
+    text: "Yeasts can produce natural aromas such as 2-phenylethanol, but the product is toxic to them and stops its own formation. We look for solvents that remove the aroma from the broth while it forms, and we design the purification that recovers both the aroma and the solvent."
+    steps:
+      - { icon: yeast, title: "Select yeast and solvent", text: "Yeasts from the Phaff collection and solvents screened with COSMO-RS and safety guides." }
+      - { icon: sep, title: "Extract from the broth", text: "Direct contact when the solvent is biocompatible, or through a membrane when it is not." }
+      - { icon: sim, title: "Purify the aroma", text: "Distillation designed in Aspen Plus, with solvent recovery for a new cycle." }
+  - id: bio
+    short: "Liquid systems for biocatalysis"
+    title: "Tailored liquid systems for biocatalytic reactions"
+    icon: bio
+    color: "#004a73"
+    grant: Fondecyt 3250050
+    period: 2025 to 2028
+    investigator: Nicolás Gajardo-Parra
+    collaborators: Nadia Guajardo
+    text: "Solvents for enzymatic reactions are usually chosen by trial and error. We build a systematic way to choose them, applied to the esterification of 5-(hydroxymethyl)furfural with an immobilized lipase. The product is a biolubricant that adds value to lignocellulosic residues."
+    steps:
+      - { icon: mol, title: "Design the liquid system", text: "COSMO-RS and PC-SAFT describe the interactions in the liquid." }
+      - { icon: enz, title: "Protect the enzyme", text: "Docking and molecular dynamics show how the liquid affects the protein." }
+      - { icon: kin, title: "Measure the reaction", text: "Kinetics and equilibrium at different concentrations and water contents." }
+      - { icon: sep, title: "Recover the product", text: "A two-phase system optimized for the downstream process." }
+
+# Newest first. The page shows the first five and opens the rest with a button.
+finished:
+  - years: "2024"
+    title: "In-situ product removal of 2-phenylethanol from a fermentation broth, with yeast selection, extraction and purification"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
+  - years: "2023–2024"
+    title: "Development of protein and carbohydrate-enriched extracts from Chilean algae"
+    grant: Concurso Piloto RCER
+    role: Principal Investigator
+  - years: "2023"
+    title: "Computational screening, experiments and multicriteria selection of solvents for the recovery and purification of molecules from bio-oil"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
+  - years: "2022–2026"
+    title: "Upgrading of lignin-derived compounds in a one-pot process with in-situ produced H<sub>2</sub> over Re and Mo carbides supported on carbon-based materials"
+    grant: Fondecyt Regular 1220763
+    role: Co-Investigator
+  - years: "2022–2025"
+    title: "Supercritical extraction of plant flavonoids using aqueous-ethanol-modified carbon dioxide"
+    grant: Fondecyt Regular 1221451
+    role: Co-Investigator
+  - years: "2022–2023"
+    title: "New method for manufacturing Portland cement that reduces CO<sub>2</sub> emissions and generates green hydrogen as a byproduct"
+    grant: FONDEF IDeA I+D ID21I10323
+    role: Alternate Director
+  - years: "2022"
+    title: "Relationship between structure and solubility of solid polyphenols in aqueous solutions of deep eutectic solvents"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
+  - years: "2021–2025"
+    title: "Biorefinery of urban greening waste for solid biofuels and chemical building blocks, based on hydrothermal carbonization"
+    grant: Fondecyt Regular 1211209
+    role: Co-Investigator
+  - years: "2021–2023"
+    title: "Millennium Nucleus on Catalytic Processes towards Sustainable Chemistry"
+    grant: Millennium Nucleus
+    role: Adjunct Researcher
+  - years: "2021–2022"
+    title: "Carbon and metal hybrid catalysts for upgrading of biomass derivatives at the liquid-liquid interface in water and oil emulsions"
+    grant: Fondecyt Regular 1180982
+    role: Co-Investigator
+  - years: "2021"
+    title: "Extraction of 5-hydroxymethylfurfural from ionic liquids using CO<sub>2</sub>"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
+  - years: "2020"
+    title: "Strategies for predicting and validating the in-situ liquid-liquid extraction of β-ionone from water"
+    grant: Seed Fund ING UC
+    role: Principal Investigator
+  - years: "2017–2019"
+    title: "Transport properties and phase equilibria of aqueous mixtures of deep eutectic solvents for polyphenols extraction"
+    grant: International Networks PCI REDI170207
+    role: Principal Investigator
+  - years: "2016–2019"
+    title: "Recovery of low viscosity deep eutectic solvents and ionic liquids from organic compounds using a gas at moderate pressures"
+    grant: Fondecyt de Iniciación 11160882
+    role: Principal Investigator

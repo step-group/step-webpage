@@ -1,0 +1,65 @@
+---
+title: "STEP Research Laboratory - Research"
+layout: research
+excerpt: "STEP Research Laboratory -- Research"
+sitemap: false
+permalink: /research
+---
+{% assign data = site.data.research %}{% assign root = site.url | append: site.baseurl %}
+<link rel="stylesheet" href="{{ root }}/css/research.css">
+{% include icons/defs.svg %}
+<h1>Research</h1>
+<div class="step-line"></div>
+<p class="rs-text rs-lead">{{ data.intro }}</p>
+
+<section>
+  <h2>From the molecule to the process</h2>
+  <div class="step-mini"></div>
+  <p class="rs-text rs-how">{{ data.route_intro }}</p>
+  <div class="rs-route">
+    <div class="rs-arrow rs-left">Liquid system design</div>
+    {% for s in data.stages %}{% if forloop.index == 4 %}<div class="rs-arrow">Process design</div>
+    {% endif %}<button type="button" data-stage="{{ forloop.index0 }}" aria-controls="stage-{{ forloop.index0 }}" style="--c:{{ s.color }};--o:{% if forloop.index < 4 %}1{% else %}3{% endif %}">{% include icons/research-{{ s.icon }}.svg %}{{ s.name }}</button>
+    {% endfor %}
+  </div>
+  {% for s in data.stages %}
+  <div class="rs-panel rs-stage" id="stage-{{ forloop.index0 }}" style="--c:{{ s.color }};--at:{{ forloop.index0 }};--n:6">
+    <div><h3>{{ s.name }}</h3><p>{{ s.text }}</p></div>
+    <div>
+      <h4>Projects that use it</h4>
+      <ul>{% for p in data.current %}{% if s.projects contains p.id %}<li><a href="#project-{{ p.id }}">{{ p.short }}</a></li>{% endif %}{% endfor %}</ul>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="projects">
+  <h2>Current projects</h2>
+  <div class="step-mini"></div>
+  <div class="rs-pick">
+    {% for p in data.current %}<button type="button" data-project="{{ p.id }}" aria-controls="project-{{ p.id }}" style="--c:{{ p.color }}">{% include icons/research-{{ p.icon }}.svg %}<span>{{ p.short }}<small>{{ p.period }}</small></span></button>
+    {% endfor %}
+  </div>
+  {% for p in data.current %}
+  <article class="rs-panel rs-project" id="project-{{ p.id }}" style="--c:{{ p.color }};--at:{{ forloop.index0 }};--n:{{ data.current | size }}">
+    <h3>{{ p.title }}</h3>
+    <div class="rs-facts"><span><b>{{ p.grant }}</b></span><span>{{ p.period }}</span><span>Investigator <b>{{ p.investigator }}</b></span><span>With {{ p.collaborators }}</span></div>
+    <p>{{ p.text }}</p>
+    <ol style="--k:{{ p.steps | size }}">
+      {% for s in p.steps %}<li style="--i:{{ forloop.index0 }}"><div class="rs-disc">{% include icons/research-{{ s.icon }}.svg %}<b aria-hidden="true">{{ forloop.index }}</b></div><h4>{{ s.title }}</h4><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Finished projects</h2>
+  <div class="step-mini"></div>
+  <ul class="rs-finished" id="finished">
+    {% for f in data.finished %}<li><b>{{ f.years }}</b><span>{{ f.title }}</span><small>{{ f.grant }}<br>{{ f.role }}</small></li>
+    {% endfor %}
+  </ul>
+  <button type="button" class="rs-more" aria-controls="finished" aria-expanded="true" hidden>Show all {{ data.finished | size }} projects</button>
+</section>
+<script src="{{ root }}/js/research.js"></script>

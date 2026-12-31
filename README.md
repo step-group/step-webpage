@@ -136,7 +136,7 @@ The texts, steps, links and admission months are in `_data/positions.yml`. The i
 
 ### Research page and carousel
 
-`_pages/research.md` is written directly in Markdown and HTML — project descriptions, grant numbers, funding periods and the finished-projects list. Figures live in `images/researchpic/`.
+The Research texts, stages, current projects and finished projects are in `_data/research.yml`. The drawings are `_includes/icons/research-*.svg`. To close a project, move it from `current` to `finished` and remove its id from the stages.
 
 The home page carousel is declared by hand in `_includes/carousel.html`, with images in `images/carouselpic/`. Each slide is an image, a caption and a link to the paper. If you add or remove a slide, update the `<ol class="carousel-indicators">` list at the top of that file to match the number of slides.
 
