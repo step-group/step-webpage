@@ -1,4 +1,4 @@
-// Research page: shows the chosen stage and project, and shortens the finished list.
+// Research page: shows the chosen stage and project, shortens the finished list, and marks the part in view on the side.
 // Without JavaScript, everything is listed.
 (function () {
   function all(q) { return Array.prototype.slice.call(document.querySelectorAll(q)); }
@@ -48,4 +48,23 @@
     more.addEventListener('click', function () { toggle(more.getAttribute('aria-expanded') !== 'true'); });
     toggle(false);
   }
+
+  // Side list
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var links = all('#research nav a');
+  var parts = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function mark() {
+    var now = 0;
+    parts.forEach(function (s, i) { if (s.getBoundingClientRect().top < 220) now = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = parts.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('on', i === now); });
+  }
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      parts[i].scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    });
+  });
+  addEventListener('scroll', mark, { passive: true });
+  mark();
 })();

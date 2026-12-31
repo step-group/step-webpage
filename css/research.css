@@ -28,6 +28,21 @@
 #research .rs-how { margin-bottom: 24px; }
 #research .ill { display: block; max-width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Parts of the page on the side. Below 1200 px they go above the text */
+.rs-body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 20px 48px; }
+.rs-body > * { min-width: 0; }
+.rs-body nav { position: sticky; top: 110px; }
+#research nav h2 { margin-bottom: 4px; font-size: 17px; }
+#research nav a {
+  display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; margin: 0 -10px; padding: 9px 10px; border-radius: 4px;
+  color: var(--ink); font-size: 14.5px; line-height: 1.3; text-decoration: none; transition: background .15s;
+}
+#research nav a::after { content: ""; grid-column: 1 / -1; width: var(--w); height: 5px; background: var(--c); }
+#research nav a.rs-all::after { width: 100%; background: linear-gradient(90deg, var(--green) 0 16.67%, var(--teal) 0 33.33%, var(--cyan) 0 50%, var(--blue) 0 66.67%, var(--deep) 0 83.33%, var(--jade) 0); }
+#research nav em { font-style: normal; font-weight: 400; font-size: 13px; color: var(--mute); }
+#research nav a:hover { background: #f1f6f8; }
+#research nav a.on { background: #e3f1f2; font-weight: 700; }
+
 /* Route from the molecule to the process */
 .rs-route { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 4px; }
 .rs-arrow {
@@ -89,6 +104,21 @@
 .rs-more::before { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); }
 .rs-more[aria-expanded=true]::before { transform: translateY(2px) rotate(225deg); }
 
+@media (min-width: 1200px) {
+  .rs-route .ill { width: 122px; height: 122px; }
+  #research .rs-route button { padding: 18px 6px; font-size: 15.5px; }
+  .rs-arrow { font-size: 19px; }
+  .rs-pick .ill { width: 88px; height: 88px; }
+  #research .rs-pick button { gap: 12px; padding: 14px 12px; font-size: 16px; }
+  .rs-finished li { grid-template-columns: 124px minmax(0, 1fr) 196px; }
+}
+@media (max-width: 1199px) {
+  .rs-body { grid-template-columns: minmax(0, 1fr); }
+  .rs-body nav { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-bottom: 16px; }
+  #research nav h2 { grid-column: 1 / -1; }
+  #research nav a { min-height: 44px; margin: 0; padding: 9px 0; }
+  #research nav a.on { background: none; font-weight: 400; }
+}
 @media (max-width: 991px) {
   .rs-route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rs-arrow { order: 3; height: 48px; margin: 24px 0 14px; font-size: 18px; }

@@ -132,6 +132,12 @@ current:
 
 # Newest first. The page shows the first five and opens the rest with a button.
 finished:
+  - years: "2025"
+    title: "Sustainable and scalable process based on aqueous two-phase systems for the selective extraction of L-theanine from plant biomass"
+    title_es: "Desarrollo y validación de un proceso sustentable y escalable basado en ATPS para la extracción selectiva de L-teanina desde biomasa vegetal"
+    grant: Applied Seed Fund
+    member: Nicolás Gajardo-Parra
+    role: Principal Investigator
   - years: "2024"
     title: "In-situ product removal of 2-phenylethanol from a fermentation broth, with yeast selection, extraction and purification"
     grant: Seed Fund ING UC

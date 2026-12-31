@@ -10,7 +10,27 @@ permalink: /research
 {% include icons/defs.svg %}
 <h1>Research</h1>
 <div class="step-line"></div>
+{% assign shown = data.highlighted | size %}{% assign others = data.current | size | minus: shown %}{% assign closed = data.finished | size %}
+{% assign most = shown %}{% if others > most %}{% assign most = others %}{% endif %}{% if closed > most %}{% assign most = closed %}{% endif %}
+
+<div class="rs-body">
+<!-- Parts of the page, each with its number of projects -->
+<aside>
+  <nav aria-label="Parts of this page">
+    <h2>Our research</h2>
+    <a class="rs-all" href="#vision"><span>Our vision</span></a>
+    <a href="#projects" style="--c:var(--teal);--w:{{ shown | times: 100.0 | divided_by: most | round: 2 }}%"><span>Featured projects</span><em>{{ shown }}</em></a>
+    {% if others > 0 %}<a href="#current-projects" style="--c:var(--blue);--w:{{ others | times: 100.0 | divided_by: most | round: 2 }}%"><span>Current projects</span><em>{{ others }}</em></a>
+    {% endif %}<a href="#finished-projects" style="--c:var(--deep);--w:{{ closed | times: 100.0 | divided_by: most | round: 2 }}%"><span>Finished projects</span><em>{{ closed }}</em></a>
+  </nav>
+</aside>
+
+<div>
+<section id="vision">
+<h2>Our vision</h2>
+<div class="step-mini"></div>
 <div class="rs-text rs-lead">{% for paragraph in data.intro %}<p>{{ paragraph }}</p>{% endfor %}</div>
+</section>
 
 <section>
   <h2>From the molecule to the process</h2>
@@ -53,7 +73,7 @@ permalink: /research
   {% endfor %}
 </section>
 
-{% assign total = data.current | size %}{% assign shown = data.highlighted | size %}{% if total > shown %}{% assign newest = data.current | sort: "period" | reverse %}<section id="current-projects">
+{% if others > 0 %}{% assign newest = data.current | sort: "period" | reverse %}<section id="current-projects">
   <h2>Current projects</h2>
   <div class="step-mini"></div>
   <ul class="rs-finished">
@@ -62,7 +82,7 @@ permalink: /research
   </ul>
 </section>{% endif %}
 
-<section>
+<section id="finished-projects">
   <h2>Finished projects</h2>
   <div class="step-mini"></div>
   <ul class="rs-finished" id="finished">
@@ -71,4 +91,6 @@ permalink: /research
   </ul>
   <button type="button" class="rs-more" aria-controls="finished" aria-expanded="true" hidden>Show all {{ data.finished | size }} projects</button>
 </section>
+</div>
+</div>
 <script src="{{ root }}/js/research.js"></script>
