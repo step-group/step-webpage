@@ -77,7 +77,7 @@ permalink: /research
   <h2>Current projects</h2>
   <div class="step-mini"></div>
   <ul class="rs-finished">
-    {% for p in newest %}{% unless data.highlighted contains p.id %}<li><b>{{ p.period | replace: " to ", "–" }}</b><span>{{ p.title }}</span><small>{{ p.grant }}<br>{% if p.member %}{{ p.member }}<br>{{ p.role }}{% else %}{{ p.investigator }}{% endif %}</small></li>
+    {% for p in newest %}{% unless data.highlighted contains p.id %}{% assign y = p.period | split: " to " %}<li><b>{{ y[0] }}{% if y[0] != y[1] %}–{{ y[1] }}{% endif %}</b><span>{{ p.title }}</span><small>{{ p.grant }}<br>{% if p.member %}{{ p.member }}<br>{{ p.role }}{% else %}{{ p.investigator }}{% endif %}</small></li>
     {% endunless %}{% endfor %}
   </ul>
 </section>{% endif %}

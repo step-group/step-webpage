@@ -308,7 +308,7 @@ def close(i, role, grant, site):
     a, b = p["period"].split(" to ")
     t = site.text
     start = t.index(f"  - id: {i}\n")
-    end = re.search(r"\n(?=  - id: |\n# Newest first\.)", t[start:]).start() + start + 1
+    end = re.search(r"\n(?=  - id: |  # |\n# Newest first\.)", t[start:]).start() + start + 1
     t = t[:start] + t[end:]
     entry = f"finished:\n  - years: \"{a if a == b else a + '–' + b}\"\n    title: {quote(p['title'])}\n    grant: {grant or p['grant']}\n    role: {role}\n"
     assert t.count("\nfinished:\n") == 1
