@@ -1,0 +1,59 @@
+---
+title: "STEP Research Laboratory - People"
+layout: team
+excerpt: "STEP Research Laboratory: People"
+sitemap: false
+permalink: /people
+---
+<link rel="stylesheet" href="{{ site.url }}{{ site.baseurl }}/css/people.css">
+{% assign titles = "Principal Investigators,Postdoctoral Associates,Doctorate Students,Master Students" | split: "," %}
+{% assign files = "pis,postdocs,grad_students,masters" | split: "," %}
+{% assign most = 1 %}{% for f in files %}{% assign n = site.data[f] | size %}{% if n > most %}{% assign most = n %}{% endif %}{% endfor %}
+
+<h1>People</h1>
+<div class="step-line"></div>
+
+<div class="tm-body">
+  <!-- Groups, each with its number of people -->
+  <aside>
+    <nav aria-label="Groups">
+      <h2>Our team</h2>
+      {% for f in files %}{% assign n = site.data[f] | size %}<a class="g{{ forloop.index0 }}" href="#{{ f }}" style="--w:{{ n | times: 100.0 | divided_by: most | round: 2 }}%"><span>{{ titles[forloop.index0] }}</span><em>{{ n }}</em></a>
+      {% endfor %}
+    </nav>
+  </aside>
+
+  <div>
+    {% for f in files %}
+    <section id="{{ f }}">
+      <h2>{{ titles[forloop.index0] }}</h2>
+      {% for member in site.data[f] %}
+      <article class="tm-person">
+        <div class="tm-photo">{% if member.photo %}<img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ member.photo }}" alt="{{ member.name }}" loading="lazy">{% else %}{% assign words = member.name | split: " " %}<span aria-hidden="true">{{ words.first | slice: 0 }}{{ words.last | slice: 0 }}</span>{% endif %}</div>
+        <div>
+          <div class="tm-head"><h3>{{ member.name }}</h3><span class="tm-role">{{ member.info }}</span></div>
+          {% if member.description %}<div class="tm-bio">{{ member.description | markdownify }}</div>{% endif %}
+          <div class="tm-links">
+            {% if member.email %}<a href="mailto:{{ member.email }}" title="{{ member.email }}" aria-label="Email {{ member.name }}"><i class="fas fa-envelope" aria-hidden="true"></i></a>{% endif %}
+            {% if member.linkedin %}<a href="{{ member.linkedin }}" title="LinkedIn" aria-label="LinkedIn profile of {{ member.name }}"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+            {% if member.twitter %}<a href="{{ member.twitter }}" title="X" aria-label="X profile of {{ member.name }}"><i class="fab fa-twitter" aria-hidden="true"></i></a>{% endif %}
+            {% if member.website %}<a href="{{ member.website }}" title="Website" aria-label="Website of {{ member.name }}"><i class="fas fa-globe" aria-hidden="true"></i></a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    <section id="alumni">
+      <h2>Lab Alumni</h2>
+      <div class="tm-alumni">
+        {% for member in site.data.alumni %}
+        <div>{% if member.link %}<a href="{{ member.link }}">{{ member.name }}</a>{% else %}<b>{{ member.name }}</b>{% endif %}<small>{{ member.previous | remove: "Graduate," | remove: "@ UC" | strip | replace: "Ph.D", "Ph.D." | replace: "M.Sc", "M.Sc." | replace: "..", "." }}</small>{% if member.current %}<span>{{ member.current | replace: " @ ", ", " }}</span>{% endif %}</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="{{ site.url }}{{ site.baseurl }}/js/people.js"></script>

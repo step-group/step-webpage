@@ -16,7 +16,7 @@ The platform has its own documentation: **[`app/README.md`](app/README.md)** (Re
 ```
 _data/          content as YAML — publications, people, news, themes
 _pages/         one file per page; permalink is set in the front matter
-_layouts/       page skeletons (homelay, gridlay, textlay, publications, research)
+_layouts/       page skeletons (homelay, gridlay, textlay, publications, team, research)
 _includes/      header, footer, carousel, news sidebar
 _sass/, css/    Bootstrap 3 styles
 images/         teampic/, carouselpic/, researchpic/, logopic/, grouppic/
@@ -47,8 +47,8 @@ Almost everything is a YAML file in `_data/`. You rarely need to touch HTML.
 
 ### Adding yourself to the People page
 
-1. Add a square photo to `images/teampic/` named `Lastname_Firstname.jpg` (or `.png`).
-2. Open the `_data/` file matching your position — `postdocs.yml`, `grad_students.yml`, or `masters.yml`.
+1. Add a square photo to `images/teampic/` named `Lastname_Firstname.jpg` (or `.png`). No photo yet? Leave out the `photo` line and your initials appear instead.
+2. Open the `_data/` file matching your position — `postdocs.yml`, `grad_students.yml`, or `masters.yml`. The principal investigators are in `pis.yml`.
 3. Add an entry:
 
 ```yaml
@@ -61,6 +61,8 @@ Almost everything is a YAML file in `_data/`. You rarely need to touch HTML.
   website: https://your-site.com                        # optional
   twitter: https://x.com/your-handle                    # optional
 ```
+
+Email and links appear as icons, and long descriptions are shortened behind a "Read more" button. The number of people in each group is counted from these files.
 
 People who leave the group move to `_data/alumni.yml`, which takes `name`, `previous`, and optionally `current` and `link`.
 

@@ -1,0 +1,13 @@
+- name: Roberto I. Canales
+  photo: Canales_Roberto.jpg
+  info: Associate Professor
+  email: rocanalesm@uc.cl
+  linkedin: https://www.linkedin.com/in/rocanalesm/
+  description: Roberto I. Canales is an Associate Professor at the Pontificia Universidad Católica de Chile. He earned his B.Sc. in Chemical Engineering from Universidad Técnica Federico Santa María in Valparaíso, Chile, where he conducted research on solid solubility in supercritical CO₂. He received his Ph.D. in Chemical Engineering from the University of Notre Dame in the USA, focusing on the recovery of organic solvents from ionic liquids using CO₂ at moderate pressures. He later completed his postdoctoral training at the Laboratory of Thermodynamics at TU Dortmund University. His research combines experimental and molecular thermodynamics to address challenges in separation processes and green engineering.
+
+- name: Nicolás F. Gajardo-Parra
+  photo: Gajardo_Nicolas.JPG
+  info: Assistant Professor
+  email: nfgajardo@uc.cl
+  linkedin: https://www.linkedin.com/in/nicol%C3%A1s-gajardo-parra-859133128/
+  description: Nicolás F. Gajardo-Parra is an Assistant Professor at the Pontificia Universidad Católica de Chile. He received his B.S. and M.Sc. in Engineering Science from the same institution and completed his Ph.D. in Chemical Engineering in 2024 at TU Dortmund University in Germany. His research lies at the intersection of thermodynamics, separation processes, biocatalysis, and molecular modeling, with an emphasis on the design and application of neoteric solvents. His group investigates the physicochemical properties of novel solvent systems and their potential in sustainable chemical processes, including enzymatic catalysis and green separations.
