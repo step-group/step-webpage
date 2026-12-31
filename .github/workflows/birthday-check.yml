@@ -1,0 +1,21 @@
+# Wakes the intranet API every morning. On waking, the API emails the birthdays of the day
+# (api/src/birthdays.js). The second run covers a morning when GitHub skips or delays the first.
+# GitHub turns scheduled workflows off after 60 days without commits; the Actions tab turns it on again.
+name: Birthday check
+
+on:
+  schedule:
+    - cron: '17 8 * * *'
+      timezone: 'America/Santiago'
+    - cron: '43 12 * * *'
+      timezone: 'America/Santiago'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: curl --fail --silent --show-error --max-time 120 --retry 4 --retry-delay 15 --retry-all-errors https://step-webpage.onrender.com/health

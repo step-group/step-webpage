@@ -4,6 +4,7 @@ import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import AppLayout from '../layouts/AppLayout';
 import Avatar from '../components/Avatar';
+import BirthdayInput from '../components/BirthdayInput';
 import { fileToAvatar } from '../utils/avatarImage';
 import styles from './Profile.module.css';
 
@@ -51,6 +52,7 @@ export default function Profile() {
   const { user, login } = useAuth();
 
   const [name, setName]               = useState(user?.name || '');
+  const [birthday, setBirthday]       = useState(user?.birthday ?? null);
   const [nameMsg, setNameMsg]         = useState('');
   const [nameErr, setNameErr]         = useState('');
   const [savingName, setSavingName]   = useState(false);
@@ -94,11 +96,12 @@ export default function Profile() {
     e.preventDefault();
     setNameErr(''); setNameMsg('');
     if (!name.trim()) return setNameErr('El nombre no puede estar vacío');
+    if (birthday === undefined) return setNameErr('Elige el día y el mes de tu cumpleaños, o deja ambos vacíos');
     setSavingName(true);
     try {
-      const { user: updated, token } = await api.auth.updateProfile({ name });
+      const { user: updated, token } = await api.auth.updateProfile({ name, birthday });
       login(token, updated);
-      setNameMsg('Nombre actualizado correctamente');
+      setNameMsg('Datos actualizados correctamente');
     } catch (err) {
       setNameErr(err.message);
     } finally {
@@ -173,10 +176,15 @@ export default function Profile() {
               Email
               <input className={styles.input} value={user?.email || ''} disabled />
             </label>
+            <div className={styles.label}>
+              Cumpleaños (opcional)
+              <BirthdayInput value={birthday} onChange={setBirthday} />
+              <span>Ese día se avisa para que el laboratorio te salude.</span>
+            </div>
             {nameErr && <p className={styles.error}>{nameErr}</p>}
             {nameMsg && <p className={styles.success}>{nameMsg}</p>}
             <button className={styles.btnPrimary} type="submit" disabled={savingName}>
-              {savingName ? 'Guardando...' : 'Guardar nombre'}
+              {savingName ? 'Guardando...' : 'Guardar datos'}
             </button>
           </form>
         </section>

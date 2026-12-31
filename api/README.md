@@ -39,6 +39,7 @@ npm run dev               # nodemon on http://localhost:3001
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | | required in production; the seed creates this administrator on the first deploy. Local development falls back to `admin@step-lab.com` / `CambiaEsto123!` |
 | `ADMIN_NAME` | `Administrador STEP` | optional |
 | `SCOPUS_API_KEY` | | Elsevier API key for the publication import; without it the import returns 503 |
+| `RESEND_API_KEY`, `BIRTHDAY_EMAIL_TO` | | [Resend](https://resend.com) key and the address that receives the birthday emails; without both, no email is sent. The default sender only reaches the address of the Resend account; for other recipients verify a domain there and set `BIRTHDAY_EMAIL_FROM` |
 
 ## Endpoints
 
@@ -47,7 +48,7 @@ Everything is mounted under `/api`, plus a `GET /health` returning `{ status: "o
 | Prefix | Handles |
 |---|---|
 | `/api/auth` | register, login, current user |
-| `/api/admin` | user administration and role changes |
+| `/api/admin` | user administration, role changes and birthdays |
 | `/api/experiments` | experiments and their steps |
 | `/api/templates` | experiment templates |
 | `/api/resources` | inventory — containers, locations, quantities, hazard codes |
@@ -56,6 +57,10 @@ Everything is mounted under `/api`, plus a `GET /health` returning `{ status: "o
 | `/api/equipment` | reservable equipment (admin-managed, archive/restore with `PATCH {active}`, `?archived=true` lists archived for admins) and its reservations — start/end datetimes, overlaps rejected with 409 |
 
 Route handlers are one file per prefix in `src/routes/`. `src/middleware/auth.js` verifies the JWT and enforces roles.
+
+## Birthday emails
+
+`src/birthdays.js` emails each birthday once, from 8:00 Chilean time, and records it in `birthday_emails`. The free server sleeps when idle, so it checks on start and every 10 minutes while awake, and `.github/workflows/birthday-check.yml` wakes it every morning. A failed email is tried again at the next check of the same day.
 
 ## Database
 

@@ -1,0 +1,12 @@
+.row { display: flex; gap: 0.5rem; }
+
+.select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+.select:focus { outline: none; border-color: var(--color-primary); }

@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const pool = require('../db');
 const { requireAdmin } = require('../middleware/auth');
+const { isValidBirthday } = require('../birthdays');
 
 const router = express.Router();
 
@@ -30,7 +31,7 @@ router.get('/pending-count', requireAdmin, async (req, res) => {
 router.get('/users', requireAdmin, async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, email, name, role, status, created_at, avatar FROM users ORDER BY created_at DESC'
+      'SELECT id, email, name, role, status, created_at, avatar, birthday FROM users ORDER BY created_at DESC'
     );
     res.json(result.rows);
   } catch (err) {
@@ -50,7 +51,7 @@ router.patch('/users/:id/status', requireAdmin, async (req, res) => {
 
   try {
     const result = await pool.query(
-      'UPDATE users SET status = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar',
+      'UPDATE users SET status = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar, birthday',
       [status, id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -72,7 +73,7 @@ router.patch('/users/:id/role', requireAdmin, async (req, res) => {
 
   try {
     const result = await pool.query(
-      'UPDATE users SET role = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar',
+      'UPDATE users SET role = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar, birthday',
       [role, id]
     );
     if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
@@ -80,6 +81,28 @@ router.patch('/users/:id/role', requireAdmin, async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Error al actualizar rol' });
+  }
+});
+
+// PATCH /api/admin/users/:id/birthday — 'MM-DD', or null to remove it
+router.patch('/users/:id/birthday', requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  const { birthday } = req.body;
+  if (!Number.isInteger(id)) return res.status(404).json({ error: 'Usuario no encontrado' });
+  if (birthday !== null && !isValidBirthday(birthday)) {
+    return res.status(400).json({ error: 'Elige un día y un mes válidos' });
+  }
+
+  try {
+    const result = await pool.query(
+      'UPDATE users SET birthday = $1 WHERE id = $2 RETURNING id, email, name, role, status, avatar, birthday',
+      [birthday, id]
+    );
+    if (!result.rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error al guardar el cumpleaños' });
   }
 });
 

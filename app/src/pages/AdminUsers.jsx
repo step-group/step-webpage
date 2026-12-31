@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import AppLayout from '../layouts/AppLayout';
 import Avatar from '../components/Avatar';
+import BirthdayInput from '../components/BirthdayInput';
 import ConfirmModal from '../components/ConfirmModal';
 import { useAuth } from '../context/AuthContext';
+import { formatBirthday } from '../utils/birthday';
 import styles from './AdminUsers.module.css';
 
 const STATUS_LABEL = { pending: 'Pendiente', approved: 'Aprobado', rejected: 'Rechazado' };
@@ -20,6 +22,8 @@ export default function AdminUsers() {
   const { user: me } = useAuth();
   const [resetTarget, setResetTarget] = useState(null); // { id, name } waiting for confirmation
   const [tempResult, setTempResult]   = useState(null); // { name, password } shown once
+  const [bdayTarget, setBdayTarget]   = useState(null); // { id, name, birthday } being edited
+  const [bdayError, setBdayError]     = useState('');
   const [copied, setCopied]           = useState(false);
 
   async function copyTemporary() {
@@ -45,6 +49,18 @@ export default function AdminUsers() {
       setUsers(u => u.map(x => x.id === updated.id ? updated : x));
     } catch (err) {
       setRowError(err.message);
+    }
+  }
+
+  async function saveBirthday() {
+    setBdayError('');
+    if (bdayTarget.birthday === undefined) return setBdayError('Elige el día y el mes, o deja ambos vacíos');
+    try {
+      const updated = await api.admin.setBirthday(bdayTarget.id, bdayTarget.birthday);
+      setUsers(u => u.map(x => x.id === updated.id ? updated : x));
+      setBdayTarget(null);
+    } catch (err) {
+      setBdayError(err.message);
     }
   }
 
@@ -79,6 +95,7 @@ export default function AdminUsers() {
                 <th>Email</th>
                 <th>Estado</th>
                 <th>Rol</th>
+                <th>Cumpleaños</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -102,6 +119,15 @@ export default function AdminUsers() {
                       <option value="admin">Admin</option>
                       <option value="external">Externo</option>
                     </select>
+                  </td>
+                  <td>
+                    <button
+                      className={styles.btnView}
+                      aria-label={`Editar cumpleaños de ${u.name}`}
+                      onClick={() => { setBdayError(''); setBdayTarget({ id: u.id, name: u.name, birthday: u.birthday }); }}
+                    >
+                      {formatBirthday(u.birthday) || 'Agregar'}
+                    </button>
                   </td>
                   <td className={styles.actions}>
                     <Link to={`/app/admin/users/${u.id}`} className={styles.btnView}>
@@ -151,6 +177,21 @@ export default function AdminUsers() {
             setResetTarget(null);
           }}
         />
+      )}
+
+      {bdayTarget && (
+        <div className={styles.tempOverlay} onClick={() => setBdayTarget(null)}>
+          <div className={styles.tempBox} role="dialog" aria-label={`Cumpleaños de ${bdayTarget.name}`} onClick={e => e.stopPropagation()}>
+            <h3 className={styles.tempTitle}>Cumpleaños de {bdayTarget.name}</h3>
+            <BirthdayInput value={bdayTarget.birthday} onChange={birthday => setBdayTarget(t => ({ ...t, birthday }))} />
+            <p className={styles.tempNote}>Para quitarlo, deja el día y el mes vacíos.</p>
+            {bdayError && <p className={styles.error} role="alert">{bdayError}</p>}
+            <div className={styles.tempActions}>
+              <button className={styles.btnView} onClick={() => setBdayTarget(null)}>Cancelar</button>
+              <button className={styles.btnApprove} onClick={saveBirthday}>Guardar</button>
+            </div>
+          </div>
+        </div>
       )}
 
       {tempResult && (

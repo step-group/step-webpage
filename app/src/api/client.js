@@ -45,6 +45,7 @@ export const api = {
     pendingCount: ()           => request('/admin/pending-count'),
     setStatus:    (id, status) => request(`/admin/users/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
     setRole:      (id, role)   => request(`/admin/users/${id}/role`,   { method: 'PATCH', body: JSON.stringify({ role }) }),
+    setBirthday:  (id, birthday) => request(`/admin/users/${id}/birthday`, { method: 'PATCH', body: JSON.stringify({ birthday }) }),
     userActivity: (id)         => request(`/admin/users/${id}/activity`),
     resetPassword: (id)        => request(`/admin/users/${id}/reset-password`, { method: 'POST', body: JSON.stringify({}) }),
   },

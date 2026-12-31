@@ -26,3 +26,7 @@ services:
         sync: false
       - key: SCOPUS_API_KEY
         sync: false
+      - key: RESEND_API_KEY      # birthday emails
+        sync: false
+      - key: BIRTHDAY_EMAIL_TO
+        sync: false
