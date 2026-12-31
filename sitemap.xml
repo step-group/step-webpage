@@ -4,5 +4,5 @@ sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for p in site.html_pages %}{% unless p.sitemap == false %}  <url><loc>{{ site.url }}{{ site.baseurl }}{{ p.url }}</loc></url>
-{% endunless %}{% endfor %}</urlset>
+{% for p in site.html_pages %}{% assign folder = p.path | slice: 0, 7 %}{% if folder == "_pages/" and p.sitemap != false %}  <url><loc>{{ site.url }}{{ site.baseurl }}{{ p.url }}</loc></url>
+{% endif %}{% endfor %}</urlset>
