@@ -19,7 +19,7 @@
 .hm-go:hover::after, .hm-join:hover .hm-go::after { transform: translateX(4px); }
 
 /* Photo */
-.hm-hero { position: relative; display: flex; align-items: flex-end; min-height: min(680px, 82vh); overflow: hidden; background: #00324d url("../images/homepic/group.jpg") 50% 34% / cover no-repeat; color: #fff; }
+.hm-hero { position: relative; display: flex; align-items: flex-end; min-height: min(clamp(680px, 36vw, 900px), 82vh); overflow: hidden; background: #00324d url("../images/homepic/group.jpg") 50% 12% / cover no-repeat; color: #fff; }
 .hm-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 40, 61, .95) 0, rgba(0, 40, 61, .8) 30%, rgba(0, 40, 61, 0) 66%); }
 .hm-hero .site-w { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 56px; align-items: end; width: 100%; padding-top: 240px; padding-bottom: 40px; }
 #home .hm-hero p { font-size: 19px; line-height: 1.55; }
@@ -92,9 +92,9 @@
   #home h2 { font-size: 24px; }
   #home .hm-text { text-align: left; }
   #home .hm-hero p { font-size: 17px; }
-  .hm-hero { min-height: 0; background-position: 72% 0; background-size: 125vw auto; }
-  .hm-hero::before { background: linear-gradient(0deg, #00324d calc(100% - 93vw), rgba(0, 50, 77, 0) calc(100% - 93vw + 120px)); }
-  .hm-hero .site-w { padding-top: 80vw; padding-bottom: 32px; }
+  .hm-hero { min-height: 0; background-position: 50% 0; background-size: 100vw auto; }
+  .hm-hero::before { background: linear-gradient(0deg, #00324d calc(100% - 72vw), rgba(0, 50, 77, 0) calc(100% - 72vw + 90px)); }
+  .hm-hero .site-w { padding-top: 66vw; padding-bottom: 32px; }
   .hm-stages .ill { width: 92px; height: 92px; }
   #home .hm-stages a { padding: 12px 2px; font-size: 14px; }
   .hm-tiles { grid-template-columns: minmax(0, 1fr); }

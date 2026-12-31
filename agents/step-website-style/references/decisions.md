@@ -20,6 +20,7 @@ These come from the redesign of December 2026. Each one was a comment of Nicolá
 | Arrows of the research route | Two solid arrows in opposite directions, 59 px high | Thin lines, and later arrows that were too thick |
 | Header | White, large logo, STEP line below, underline in the color of each page, Intranet as a button | The default Bootstrap bar |
 | Home | Photo of the group first, then how we work, then projects, numbers, news and positions, then news and papers | A carousel and a long text |
+| Photo of Home | Sharp and at least 2200 px wide, faces in the upper third and free of text, everyone visible on a phone | A small photo that looked soft on a wide screen |
 | Sections on Home | White and light bands alternate, and each block has its title | Blocks without separation |
 | Footer | Round icons for email, Google Scholar, GitHub and Instagram | Links written as text |
 | Titles | One direct sentence, never two parts joined by a colon | Hook and subtitle |
