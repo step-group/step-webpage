@@ -37,6 +37,7 @@ permalink: /people
             {% if member.linkedin %}<a href="{{ member.linkedin }}" title="LinkedIn" aria-label="LinkedIn profile of {{ member.name }}"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
             {% if member.twitter %}<a href="{{ member.twitter }}" title="X" aria-label="X profile of {{ member.name }}"><i class="fab fa-twitter" aria-hidden="true"></i></a>{% endif %}
             {% if member.website %}<a href="{{ member.website }}" title="Website" aria-label="Website of {{ member.name }}"><i class="fas fa-globe" aria-hidden="true"></i></a>{% endif %}
+            {% if member.page %}<a class="tm-full" href="{{ site.url }}{{ site.baseurl }}/{{ member.page }}" aria-label="Full bio of {{ member.name }}">Full bio</a>{% endif %}
           </div>
         </div>
       </article>

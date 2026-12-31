@@ -7,6 +7,7 @@
   all('.tm-bio').forEach(function (bio) {
     var text = bio.querySelector('p');
     bio.classList.add('cut');
+    if (bio.parentNode.querySelector('.tm-full')) return;   // the full biography is on its own page
     var more = document.createElement('button');
     more.type = 'button'; more.className = 'tm-more'; more.textContent = 'Read more';
     more.setAttribute('aria-expanded', 'false');

@@ -57,6 +57,9 @@
 #team .tm-links a:hover { background: #e3f1f2; color: var(--navy); }
 #team .tm-more { min-height: 36px; margin-left: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #00699f; text-decoration: underline; cursor: pointer; }
 #team .tm-more[hidden] { display: none; }
+#team .tm-links .tm-full { position: relative; width: auto; height: 28px; margin-left: 10px; padding: 0 11px; border-radius: 4px; background: #e3f1f2; font-size: 13px; font-weight: 500; color: #00665d; }
+#team .tm-links .tm-full::after { content: ""; position: absolute; inset: -8px 0; }  /* easier to touch */
+#team .tm-links .tm-full:hover { background: #dbe6ea; color: #003c5b; }
 
 #team h3 a { color: inherit; text-decoration: underline; text-decoration-color: #b9c4cb; text-underline-offset: 3px; }
 #team h3 a:hover { text-decoration-color: currentColor; }
