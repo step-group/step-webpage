@@ -23,7 +23,8 @@
 #research .step-line { height: 8px; margin: 18px 0 28px; background: linear-gradient(90deg, var(--green) 0 16.67%, var(--teal) 0 33.33%, var(--cyan) 0 50%, var(--blue) 0 66.67%, var(--deep) 0 83.33%, var(--jade) 0); }
 #research .step-mini { width: 72px; height: 6px; margin-bottom: 18px; background: linear-gradient(90deg, var(--green) 0 25%, var(--teal) 0 50%, var(--blue) 0 75%, var(--navy) 0); }
 #research .rs-text { text-align: justify; }
-#research .rs-lead { margin-bottom: 40px; font-size: 18px; line-height: 1.6; }
+#research .rs-lead { margin-bottom: 40px; font-size: 17px; line-height: 1.6; }
+#research .rs-lead p + p { margin-top: 12px; }
 #research .rs-how { margin-bottom: 24px; }
 #research .ill { display: block; max-width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 

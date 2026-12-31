@@ -1,7 +1,9 @@
 # Texts of the Research page. Icons are the files _includes/icons/research-*.svg.
 # Texts accept HTML, for example CO<sub>2</sub>.
 
-intro: We design efficient and sustainable separation processes for the chemical, food and biotechnology industries. We start with the interactions between molecules, select the solvent and evaluate the complete process.
+# One item for each paragraph
+intro:
+  - Our laboratory develops separation processes for the chemical, food and biotechnology industries, combining molecular modeling, thermodynamics, experiments and process simulation. We study phase equilibria and solute–solvent interactions to predict how a separation will perform, and use COSMO-RS and PC-SAFT to identify greener solvents such as ionic liquids and deep eutectic solvents. We then optimize distillation, membrane and extraction units in Aspen Plus, considering energy demand and environmental impact. We also extract bioactive compounds for the food industry and stabilize proteins and enzymes.
 
 route_intro: Every project follows this route, in full or in part. Choose a stage to see what we do there and which projects use it.
 

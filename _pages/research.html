@@ -10,7 +10,7 @@ permalink: /research
 {% include icons/defs.svg %}
 <h1>Research</h1>
 <div class="step-line"></div>
-<p class="rs-text rs-lead">{{ data.intro }}</p>
+<div class="rs-text rs-lead">{% for paragraph in data.intro %}<p>{{ paragraph }}</p>{% endfor %}</div>
 
 <section>
   <h2>From the molecule to the process</h2>
