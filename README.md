@@ -126,14 +126,15 @@ To add a theme, append a `name` to `_data/research_themes.yml` (the publications
 
 ### News
 
-`_data/news.yml`, newest first. Markdown links work inside `headline`.
+`_data/news.yml`, newest first. Markdown links work inside `headline`. The `type` is one of the names in `_data/news_page.yml` (Defenses, Conferences, Recognitions, Visits, New members), which also holds the opening text, the drawings and the colors of the News page.
 
 ```yaml
 - date: September 2026
+  type: Defenses
   headline: Congrats to X for their Ph.D. defense!
 ```
 
-The home page shows the most recent items; `/news` shows all of them.
+The home page shows the most recent items; `/news` shows all of them by year, with a side list that filters them by type.
 
 ### Positions page
 

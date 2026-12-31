@@ -1,0 +1,10 @@
+# Texts of the News page. The news items are in news.yml, and the "type" of each item is one of these names.
+# Icons are files of _includes/icons/.
+intro: Thesis defenses, conferences, visits, recognitions and new members of the STEP Laboratory, from the most recent to the oldest.
+
+types:
+  - { name: Defenses, one: Defense, icon: grad, color: "#00a56a" }
+  - { name: Conferences, one: Conference, icon: step-talk, color: "#009386" }
+  - { name: Recognitions, one: Recognition, icon: step-sponsor, color: "#0083a0" }
+  - { name: Visits, one: Visit, icon: inter, color: "#0073b1" }
+  - { name: New members, one: New members, icon: step-cv, color: "#004a73" }

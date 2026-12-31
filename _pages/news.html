@@ -1,0 +1,41 @@
+---
+title: "STEP Research Laboratory - News"
+layout: textlay
+excerpt: "News of the STEP Laboratory. Thesis defenses, conferences, visits, recognitions and new members."
+sitemap: false
+permalink: /news
+---
+{% assign data = site.data.news_page %}{% assign news = site.data.news %}{% assign root = site.url | append: site.baseurl %}
+<link rel="stylesheet" href="{{ root }}/css/news.css">
+{% include icons/defs.svg %}
+<div id="news" class="st-page">
+  <h1>News</h1>
+  <div class="step-line"></div>
+  <p class="nw-lead">{{ data.intro }}</p>
+
+  <div class="nw-body">
+    <!-- Types of news, each with its number of items. They filter the list -->
+    <aside>
+      {% assign most = 1 %}{% for t in data.types %}{% assign n = news | where: "type", t.name | size %}{% if n > most %}{% assign most = n %}{% endif %}{% endfor %}
+      <h2>Types of news</h2>
+      <div class="nw-types" id="nw-types">
+        {% for t in data.types %}{% assign n = news | where: "type", t.name | size %}<button type="button" data-type="{{ t.name }}" aria-pressed="false" style="--c:{{ t.color }};--w:{{ n | times: 100.0 | divided_by: most | round: 2 }}%"><span>{{ t.name }}</span><em>{{ n }}</em></button>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <div>
+      <div class="nw-status"><span id="nw-count" aria-live="polite">{{ news | size }} news items</span><button type="button" id="nw-clear" hidden>Show all</button></div>
+      {% assign last = "" %}{% for item in news %}{% assign year = item.date | split: " " | last %}{% assign month = item.date | split: " " | first %}{% assign kind = data.types | where: "name", item.type | first %}{% if year != last %}{% unless forloop.first %}
+        </ul>
+      </section>{% endunless %}
+      <section class="nw-year">
+        <h2>{{ year }}</h2><div class="step-mini"></div>
+        <ul>{% assign last = year %}{% endif %}
+          <li data-type="{{ item.type }}" style="--c:{{ kind.color }}"><div class="nw-disc">{% if kind %}{% include icons/{{ kind.icon }}.svg %}{% endif %}</div><div><p class="nw-meta"><b>{{ month }}</b> {{ kind.one }}</p>{{ item.headline | markdownify }}</div></li>{% endfor %}
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="{{ root }}/js/news.js"></script>
