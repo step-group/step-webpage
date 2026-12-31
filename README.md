@@ -91,11 +91,17 @@ Conventions that matter:
 - **Every paper carries at least two themes.** Quote any `pages` value that starts with a zero (`pages: '05025007'`), otherwise YAML reads it as an octal number and the article number renders wrong.
 - Preprints use `preprint` and `preprint_url` instead of `doi`; a Preprint button appears automatically.
 
-Update the "Last updated" line at the top of `_pages/publications.md` when you do a batch update.
+Update the "Last updated" line in `_pages/publications.html` when you do a batch update.
+
+### Publications panel
+
+The number of publications, its yearly bars and the theme counts are computed from `_data/publications.yml`, so they always match the list. Citations and partner countries come from Scopus and live in `_data/scopus_stats.yml`; the comments in that file say where to read each figure. Add a line to `citations_by_year` each January so the new year appears in both charts.
+
+The page's styles are in `css/publications.css` and its behaviour in `js/publications.js`.
 
 ### Research themes
 
-The tags below each citation double as filter buttons. They are defined in `_data/research_themes.yml`, and a theme name that does not appear there renders no badge at all — silently. The current set:
+The themes beside the list and under each paper filter the list. They are defined in `_data/research_themes.yml`, and a theme name that does not appear there is missing from the side list — silently. The current set:
 
 | Theme | Covers |
 |---|---|
@@ -109,7 +115,7 @@ The tags below each citation double as filter buttons. They are defined in `_dat
 | Process Simulation | Aspen Plus, process design, techno-economics, reactor engineering |
 | Catalysis | heterogeneous and electrochemical catalysts, hydrogenation, hydrodeoxygenation |
 
-To add a theme, append a `name`, `color` and `darker_color` (the shade shown when the filter is active) to `_data/research_themes.yml`.
+To add a theme, append a `name` to `_data/research_themes.yml` (the publications page no longer uses `color` and `darker_color`).
 
 ### News
 

@@ -1,0 +1,36 @@
+# Figures for the panel at the top of the Publications page.
+# The number of publications and its yearly bars are counted from _data/publications.yml.
+#
+# Source: Scopus, AU-ID(57206894689) OR AU-ID(56619042400), read on 2026-12-30.
+# Citations by year: select all results > Citation overview (untick "Hide documents with 0 citations").
+# Countries: results page > filter "Country/territory" > Show all (Chile is left out).
+
+citations: 1831          # includes 32 citations from papers already dated 2027
+partner_countries: 16
+
+# First and last year drawn in both yearly charts
+citations_by_year:
+  - { year: 2011, count: 0 }
+  - { year: 2012, count: 2 }
+  - { year: 2013, count: 3 }
+  - { year: 2014, count: 6 }
+  - { year: 2015, count: 11 }
+  - { year: 2016, count: 16 }
+  - { year: 2017, count: 30 }
+  - { year: 2018, count: 38 }
+  - { year: 2019, count: 53 }
+  - { year: 2020, count: 80 }
+  - { year: 2021, count: 91 }
+  - { year: 2022, count: 177 }
+  - { year: 2023, count: 214 }
+  - { year: 2024, count: 304 }
+  - { year: 2025, count: 359 }
+  - { year: 2026, count: 415 }
+
+# Papers written with each country, most frequent first
+top_countries:
+  - { name: Germany, count: 28 }
+  - { name: Spain, count: 18 }
+  - { name: United States, count: 10 }
+  - { name: United Kingdom, count: 5 }
+  - { name: Portugal, count: 4 }

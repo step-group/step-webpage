@@ -1,0 +1,81 @@
+---
+title: "STEP Research Laboratory - Publications"
+layout: publications
+excerpt: "STEP Research Laboratory-- Publications."
+sitemap: false
+permalink: /publications
+---
+{% assign pubs = site.data.publications %}
+{% assign stats = site.data.scopus_stats %}
+{% assign years = stats.citations_by_year %}
+{% assign max_pub = 1 %}{% assign max_cit = 1 %}
+{% for y in years %}
+  {% assign in_year = pubs | where: "year", y.year | size %}
+  {% if in_year > max_pub %}{% assign max_pub = in_year %}{% endif %}
+  {% if y.count > max_cit %}{% assign max_cit = y.count %}{% endif %}
+{% endfor %}
+<link rel="stylesheet" href="{{ site.url }}{{ site.baseurl }}/css/publications.css">
+
+<h1>Publications</h1>
+<div class="step-line"></div>
+
+<!-- Statistics panel. Citations and countries come from _data/scopus_stats.yml -->
+<div class="sp-row" id="sp-stats">
+  <div class="sp-tile" data-stat="publications">
+    <div><div class="sp-num">{{ pubs | size }}</div><div class="sp-label">publications</div><div class="step-mini"></div></div>
+    <div>
+      <div class="sp-bars sp-chart" role="img" aria-label="Publications per year, {{ years.first.year }} to {{ years.last.year }}">
+        {% for y in years %}{% assign n = pubs | where: "year", y.year | size %}{% assign tone = forloop.index0 | times: 6 | divided_by: forloop.length %}<i class="t{{ tone }}" data-year="{{ y.year }}" data-n="{{ n }}" style="--i:{{ forloop.index0 }};--h:{{ n | times: 100.0 | divided_by: max_pub | round: 2 }}%"></i>{% endfor %}
+      </div>
+      <div class="sp-axis"><span>{{ years.first.year }}</span><span>{{ years.last.year }}</span></div>
+    </div>
+  </div>
+  <div class="sp-tile" data-stat="citations">
+    <div><div class="sp-num">{{ stats.citations }}</div><div class="sp-label">citations</div><div class="step-mini"></div></div>
+    <div>
+      <div class="sp-bars sp-chart" role="img" aria-label="Citations per year, {{ years.first.year }} to {{ years.last.year }}">
+        {% for y in years %}{% assign tone = forloop.index0 | times: 6 | divided_by: forloop.length %}<i class="t{{ tone }}" data-year="{{ y.year }}" data-n="{{ y.count }}" style="--i:{{ forloop.index0 }};--h:{{ y.count | times: 100.0 | divided_by: max_cit | round: 2 }}%"></i>{% endfor %}
+      </div>
+      <div class="sp-axis"><span>{{ years.first.year }}</span><span>{{ years.last.year }}</span></div>
+    </div>
+  </div>
+  <div class="sp-tile" data-stat="countries">
+    <div><div class="sp-num">{{ stats.partner_countries }}</div><div class="sp-label">partner countries</div><div class="step-mini"></div></div>
+    <div class="sp-land sp-chart" role="img" aria-label="Papers with {% for c in stats.top_countries %}{{ c.name }} {{ c.count }}{% unless forloop.last %}, {% endunless %}{% endfor %}">
+      {% assign top = stats.top_countries.first.count %}{% for c in stats.top_countries %}<div class="t{{ forloop.index0 }}" data-country="{{ c.name }}" data-n="{{ c.count }}" style="--i:{{ forloop.index0 }};--w:{{ c.count | times: 100.0 | divided_by: top | round: 2 }}%"><span>{{ c.name }}</span><u></u></div>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="sp-body">
+  <!-- Research themes, most frequent first. They filter the list -->
+  <aside>
+    <details class="sp-themes" id="sp-themes" open>
+      <summary>Research themes<span id="sp-selected"></span></summary>
+      {% capture ranked %}{% for t in site.data.research_themes %}{% assign n = 0 %}{% for p in pubs %}{% if p.themes contains t.name %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{{ n | plus: 10000 }}={{ t.name }}{% unless forloop.last %};{% endunless %}{% endfor %}{% endcapture %}
+      {% assign ranked = ranked | strip | split: ";" | sort | reverse %}
+      {% assign first = ranked[0] | split: "=" %}{% assign most = first[0] | minus: 10000 %}
+      <div class="sp-list" id="sp-list">
+        {% for r in ranked %}{% assign f = r | split: "=" %}{% assign n = f[0] | minus: 10000 %}{% assign tone = forloop.index0 | times: 6 | divided_by: forloop.length %}<button type="button" class="t{{ tone }}" data-theme="{{ f[1] }}" aria-pressed="false" style="--w:{{ n | times: 100.0 | divided_by: most | round: 2 }}%"><span>{{ f[1] }}</span><em>{{ n }}</em></button>
+        {% endfor %}
+      </div>
+    </details>
+    <p class="sp-note">Last updated December 2026. See the Google Scholar profiles of <a href="https://scholar.google.com/citations?hl=en&amp;user=j2YSiZgAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Canales</a> and <a href="https://scholar.google.com/citations?hl=es&amp;user=awH9t5sAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Gajardo-Parra</a> for the most recent publications.</p>
+  </aside>
+
+  <div>
+    <div class="sp-status"><span id="sp-count" aria-live="polite">{{ pubs | size }} publications</span><button type="button" id="sp-clear" hidden>Show all</button></div>
+    <div id="sp-pubs">
+      {% for pub in pubs %}
+      {% assign plain = pub.authors | strip_html | strip %}{% assign dot = plain | slice: -1, 1 %}
+      {% assign title = pub.title | append: "@@" | remove: ".@@" | remove: "@@" %}
+      <div class="sp-pub" data-themes="{{ pub.themes | join: ',' }}">
+        <p>[{{ pub.number }}] {{ pub.authors }}{% unless dot == "." %}.{% endunless %} {% if pub.url %}<a href="{{ pub.url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}. <i>{{ pub.journal }}</i>{% if pub.volume %} {{ pub.volume }}{% if pub.issue %}({{ pub.issue }}){% endif %}{% if pub.pages %},{% endif %}{% endif %}{% if pub.pages %} {{ pub.pages }}{% endif %}. ({{ pub.year }}){% if pub.doi %} <a class="sp-doi" href="{{ pub.doi }}">{{ pub.doi | remove: "https://doi.org/" }}</a>{% elsif pub.preprint %} <i>preprint: {{ pub.preprint }}</i>{% endif %}{% if pub.preprint_url %} <a href="{{ pub.preprint_url }}">Preprint</a>{% endif %}</p>
+        <div class="sp-tags">{% for theme in pub.themes %}<button type="button" data-theme="{{ theme }}">{{ theme }}</button>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="{{ site.url }}{{ site.baseurl }}/js/publications.js"></script>
