@@ -1,16 +1,21 @@
 {% assign root = site.url | append: site.baseurl %}
 <footer id="site-footer">
   <div class="site-w">
-    <div>
-      <p>STEP Laboratory, Pontificia Universidad Católica de Chile</p>
-      <p><small>Site made with <a href="https://jekyllrb.com">Jekyll</a> and modified from the <a href="https://www.allanlab.org/aboutwebsite.html">Allan Lab</a>. <a href="https://www.uc.cl/temas/accesibilidad/">Accessibility</a></small></p>
+    <div class="site-logos">
+      <img src="{{ root }}/images/logopic/step-logo.png" alt="STEP Laboratory" width="151" height="58">
+      <img src="{{ root }}/images/logopic/logo-uc.svg" alt="Pontificia Universidad Católica de Chile" width="114" height="66">
     </div>
+    <p>Department of Chemical and Bioprocess Engineering<br>School of Engineering<br>Vicuña Mackenna 4860, Macul, Santiago, Chile</p>
+    <ul>
+      {%- for pi in site.data.pis %}
+      <li><b>{{ pi.name }}</b><a href="mailto:{{ pi.email }}">{{ pi.email }}</a></li>
+      {%- endfor %}
+    </ul>
     <div class="site-links">
-      <a href="mailto:rocanalesm@uc.cl" aria-label="Email" title="Email">{% include icons/link-email.svg %}</a>
-      <a href="https://scholar.google.com/citations?hl=en&amp;user=j2YSiZgAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" aria-label="Google Scholar" title="Google Scholar">{% include icons/link-scholar.svg %}</a>
       <a href="https://github.com/step-group" aria-label="GitHub" title="GitHub">{% include icons/link-github.svg %}</a>
       <a href="https://www.instagram.com/step_inguc/" aria-label="Instagram" title="Instagram">{% include icons/link-instagram.svg %}</a>
     </div>
+    <small>© {{ site.time | date: "%Y" }} STEP Laboratory. Site made with <a href="https://jekyllrb.com">Jekyll</a> and modified from the <a href="https://www.allanlab.org/aboutwebsite.html">Allan Lab</a>. <a href="https://www.uc.cl/temas/accesibilidad/">Accessibility</a></small>
   </div>
 </footer>
 <script src="{{ root }}/js/site.js"></script>
