@@ -58,6 +58,9 @@
 #team .tm-more { min-height: 36px; margin-left: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: #00699f; text-decoration: underline; cursor: pointer; }
 #team .tm-more[hidden] { display: none; }
 
+#team h3 a { color: inherit; text-decoration: underline; text-decoration-color: #b9c4cb; text-underline-offset: 3px; }
+#team h3 a:hover { text-decoration-color: currentColor; }
+
 /* Alumni */
 .tm-alumni { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 36px; }
 .tm-alumni > div { padding: 13px 0; border-bottom: 1px solid #edf1f4; font-size: 14.5px; line-height: 1.45; }

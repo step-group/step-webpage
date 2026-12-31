@@ -33,6 +33,8 @@ def check(name):
             if b.count(b"\n") != b.count(b"\r\n"):
                 say("E", f.name, "has LF line endings, the repository uses CRLF")
     h = page.read_text(encoding="utf8")
+    if "layout: person" in h:            # its content and styles are in _layouts/person.html and css/person.css
+        return
     body = h.split("---", 2)[-1]
     if name != "home":
         if "step-line" not in body:

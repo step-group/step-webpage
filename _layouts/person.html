@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% comment %} Profile page of one investigator. The texts come from _data/pis.yml, research.yml and publications.yml {% endcomment %}
+{% assign root = site.url | append: site.baseurl %}{% assign pi = site.data.pis | where: "page", page.person | first %}
+{% assign mark = "<b>" | append: pi.author | append: "</b>" %}
+{% assign count = 0 %}{% for p in site.data.publications %}{% if p.authors contains mark %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+<link rel="stylesheet" href="{{ root }}/css/person.css">
+<div id="person" class="col-sm-12">
+  <h1>{{ pi.name }}</h1>
+  <div class="step-line"></div>
+
+  <div class="pr-body">
+    <aside>
+      <img src="{{ root }}/images/teampic/{{ pi.photo }}" alt="{{ pi.name }}" width="200" height="200">
+      <p class="pr-role"><b>{{ pi.info }}</b>Department of Chemical and Bioprocess Engineering<br>Pontificia Universidad Católica de Chile</p>
+      <ul class="pr-links">
+        <li><a href="mailto:{{ pi.email }}">{{ pi.email }}</a></li>
+        <li><a href="{{ pi.scholar }}">Google Scholar</a></li>
+        <li><a href="{{ pi.scopus }}">Scopus</a></li>
+        {% if pi.orcid %}<li><a href="{{ pi.orcid }}">ORCID</a></li>{% endif %}
+        <li><a href="{{ pi.linkedin }}">LinkedIn</a></li>
+        <li><a href="{{ pi.uc }}">School of Engineering UC</a></li>
+      </ul>
+    </aside>
+
+    <div>
+      <section>
+        <h2>Biography</h2>
+        <div class="step-mini"></div>
+        <p>{{ pi.description }}</p>
+      </section>
+
+      <section>
+        <h2>Current projects</h2>
+        <div class="step-mini"></div>
+        <ul class="pr-list">
+          {% for p in site.data.research.current %}{% assign role = nil %}{% if p.investigator == pi.short %}{% assign role = "Principal Investigator" %}{% elsif p.member == pi.short %}{% assign role = p.role %}{% elsif p.collaborators contains pi.short %}{% assign role = "Collaborator" %}{% endif %}{% if role %}
+          <li><b>{{ p.title }}</b><span>{% assign ends = p.period | split: " to " %}{{ role }}, {{ p.grant }}, {% if ends[0] == ends[1] %}{{ ends[0] }}{% else %}{{ p.period }}{% endif %}</span></li>{% endif %}{% endfor %}
+        </ul>
+        <a class="pr-more" href="{{ root }}/research">All research of the laboratory</a>
+      </section>
+
+      <section>
+        <h2>Latest publications</h2>
+        <div class="step-mini"></div>
+        <ul class="pr-list">
+          {% assign shown = 0 %}{% for p in site.data.publications %}{% if p.authors contains mark and shown < 10 %}{% assign shown = shown | plus: 1 %}
+          <li>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}<b>{{ p.title }}</b>{% endif %}<span><i>{{ p.journal }}</i>, {{ p.year }}</span></li>{% endif %}{% endfor %}
+        </ul>
+        <a class="pr-more" href="{{ root }}/publications">All publications of the laboratory, {{ count }} of them with {{ pi.short }}</a>
+      </section>
+    </div>
+  </div>
+</div>

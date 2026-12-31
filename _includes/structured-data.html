@@ -1,0 +1,45 @@
+{% comment %} Tells search engines who the laboratory and its investigators are. Nothing here is visible on the page. {% endcomment %}
+{% assign root = site.url | append: site.baseurl %}{% assign pi = nil %}{% if page.person %}{% assign pi = site.data.pis | where: "page", page.person | first %}{% endif %}
+{% if pi %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ root | append: page.url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ root | append: page.url | append: "#person" | jsonify }},
+    "name": {{ pi.name | jsonify }},
+    "alternateName": {{ pi.also | jsonify }},
+    "jobTitle": {{ pi.info | jsonify }},
+    "description": {{ page.excerpt | strip_html | strip | jsonify }},
+    "image": {{ root | append: "/images/teampic/" | append: pi.photo | jsonify }},
+    "url": {{ root | append: page.url | jsonify }},
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl/" },
+    "affiliation": { "@id": {{ root | append: "/#lab" | jsonify }}, "@type": "ResearchOrganization", "name": "STEP Laboratory", "url": {{ root | append: "/" | jsonify }} },
+    "alumniOf": [{% for s in pi.studied %}{ "@type": "CollegeOrUniversity", "name": {{ s | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    "sameAs": [{{ pi.uc | jsonify }}, {{ pi.scholar | jsonify }}, {{ pi.scopus | jsonify }}, {% if pi.orcid %}{{ pi.orcid | jsonify }}, {% endif %}{{ pi.linkedin | jsonify }}]
+  }
+}
+</script>
+{% elsif page.url == "/" %}<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "name": "STEP Laboratory", "url": {{ root | append: "/" | jsonify }} },
+    {
+      "@type": "ResearchOrganization",
+      "@id": {{ root | append: "/#lab" | jsonify }},
+      "name": "STEP Laboratory",
+      "alternateName": ["STEP Research Laboratory", "STEP Laboratory UC"],
+      "description": {{ page.excerpt | strip_html | strip | jsonify }},
+      "url": {{ root | append: "/" | jsonify }},
+      "logo": {{ root | append: "/images/logopic/step-logo.png" | jsonify }},
+      "parentOrganization": { "@type": "CollegeOrUniversity", "name": "Pontificia Universidad Católica de Chile", "url": "https://www.uc.cl/" },
+      "address": { "@type": "PostalAddress", "streetAddress": "Vicuña Mackenna 4860", "addressLocality": "Macul, Santiago", "addressCountry": "CL" },
+      "sameAs": ["https://github.com/step-group", "https://www.instagram.com/step_inguc/"],
+      "member": [{% for m in site.data.pis %}{ "@type": "Person", "@id": {{ root | append: "/" | append: m.page | append: "#person" | jsonify }}, "name": {{ m.name | jsonify }}, "url": {{ root | append: "/" | append: m.page | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    }
+  ]
+}
+</script>
+{% endif %}

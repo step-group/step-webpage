@@ -1,0 +1,30 @@
+/* Profile pages of the investigators only. Everything is scoped to #person. */
+#person {
+  color: #3b393a; font: 400 16px/1.55 "Plus Jakarta Sans", Calibri, sans-serif; padding-top: 28px; padding-bottom: 48px;
+}
+#person *, #person *::before, #person *::after { box-sizing: border-box; }
+#person h1 { margin: 0; font: inherit; font-size: 36px; line-height: 1.15; }
+#person h2 { margin: 0; font: inherit; font-size: 21px; font-weight: 700; line-height: 1.3; color: #003c5b; }
+#person :focus-visible { outline: 3px solid #00a56a; outline-offset: 2px; }
+#person .step-line { height: 8px; margin: 18px 0 28px; background: linear-gradient(90deg, #00a56a 0 16.67%, #009386 0 33.33%, #0083a0 0 50%, #0073b1 0 66.67%, #004a73 0 83.33%, #299985 0); }
+#person .step-mini { width: 72px; height: 6px; margin: 8px 0 16px; background: linear-gradient(90deg, #00a56a 0 25%, #009386 0 50%, #0073b1 0 75%, #003c5b 0); }
+
+.pr-body { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 28px 52px; }
+#person aside img { display: block; width: 200px; height: 200px; margin: 0 0 18px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
+#person .pr-role { margin: 0; font-size: 14.5px; }
+#person .pr-role b { display: block; font-size: 16px; color: #003c5b; }
+#person ul { margin: 0; padding: 0; list-style: none; }
+#person .pr-links { margin-top: 14px; border-top: 1px solid #e2e6e9; }
+#person .pr-links a { display: block; padding: 10px 0; border-bottom: 1px solid #edf1f4; font-size: 14.5px; color: #00665d; text-decoration: none; }
+#person .pr-links a:hover, #person .pr-list a:hover { text-decoration: underline; }
+
+#person section { margin-bottom: 44px; }
+#person section p { margin: 0; text-align: justify; }
+#person .pr-list li { padding: 13px 0; border-bottom: 1px solid #edf1f4; }
+#person .pr-list li:first-child { padding-top: 0; }
+#person .pr-list a, #person .pr-list b { font-weight: 700; color: #003c5b; text-decoration: none; }
+#person .pr-list span { display: block; margin-top: 2px; font-size: 14px; color: #626066; }
+#person .pr-more { display: inline-block; margin-top: 16px; color: #00665d; font-weight: 700; }
+
+@media (max-width: 860px) { .pr-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { #person section p { text-align: left; } }

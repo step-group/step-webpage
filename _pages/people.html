@@ -1,8 +1,7 @@
 ---
-title: "STEP Research Laboratory - People"
+title: "People | STEP Laboratory, UC Chile"
 layout: team
-excerpt: "STEP Research Laboratory: People"
-sitemap: false
+excerpt: "Roberto I. Canales, Nicolás F. Gajardo-Parra and the researchers and students of the STEP Laboratory at Pontificia Universidad Católica de Chile."
 permalink: /people
 ---
 <link rel="stylesheet" href="{{ site.url }}{{ site.baseurl }}/css/people.css">
@@ -31,7 +30,7 @@ permalink: /people
       <article class="tm-person">
         <div class="tm-photo">{% if member.photo %}<img src="{{ site.url }}{{ site.baseurl }}/images/teampic/{{ member.photo }}" alt="{{ member.name }}" loading="lazy">{% else %}{% assign words = member.name | split: " " %}<span aria-hidden="true">{{ words.first | slice: 0 }}{{ words.last | slice: 0 }}</span>{% endif %}</div>
         <div>
-          <div class="tm-head"><h3>{{ member.name }}</h3><span class="tm-role">{{ member.info }}</span></div>
+          <div class="tm-head"><h3>{% if member.page %}<a href="{{ site.url }}{{ site.baseurl }}/{{ member.page }}">{{ member.name }}</a>{% else %}{{ member.name }}{% endif %}</h3><span class="tm-role">{{ member.info }}</span></div>
           {% if member.description %}<div class="tm-bio">{{ member.description | markdownify }}</div>{% endif %}
           <div class="tm-links">
             {% if member.email %}<a href="mailto:{{ member.email }}" title="{{ member.email }}" aria-label="Email {{ member.name }}"><i class="fas fa-envelope" aria-hidden="true"></i></a>{% endif %}

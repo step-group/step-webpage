@@ -1,4 +1,15 @@
+# "page" is the address of the profile page of each investigator (see _layouts/person.html).
+# "short" is the name used in _data/research.yml, and "author" the name used in _data/publications.yml.
+# "also" and "profiles" tell search engines that other spellings and other websites are the same person.
 - name: Roberto I. Canales
+  page: roberto-canales
+  short: Roberto Canales
+  author: Canales, R.I.
+  also: [Roberto Canales, Roberto Iván Canales Muñoz, "Canales, R.I."]
+  studied: [Universidad Técnica Federico Santa María, University of Notre Dame]
+  scholar: https://scholar.google.com/citations?user=j2YSiZgAAAAJ
+  scopus: https://www.scopus.com/authid/detail.uri?authorId=56619042400
+  uc: https://www.ing.uc.cl/academicos-e-investigadores/roberto-ivan-canales-munoz/
   photo: Canales_Roberto.jpg
   info: Associate Professor
   email: rocanalesm@uc.cl
@@ -6,6 +17,14 @@
   description: Roberto I. Canales is an Associate Professor at the Pontificia Universidad Católica de Chile. He earned his B.Sc. in Chemical Engineering from Universidad Técnica Federico Santa María in Valparaíso, Chile, where he conducted research on solid solubility in supercritical CO₂. He received his Ph.D. in Chemical Engineering from the University of Notre Dame in the USA, focusing on the recovery of organic solvents from ionic liquids using CO₂ at moderate pressures. He later completed his postdoctoral training at the Laboratory of Thermodynamics at TU Dortmund University. His research combines experimental and molecular thermodynamics to address challenges in separation processes and green engineering.
 
 - name: Nicolás F. Gajardo-Parra
+  page: nicolas-gajardo-parra
+  short: Nicolás Gajardo-Parra
+  author: Gajardo-Parra, N.F.
+  also: [Nicolás Gajardo-Parra, Nicolás Gajardo, Nicolás Felipe Gajardo Parra, "Gajardo-Parra, N.F."]
+  studied: [Pontificia Universidad Católica de Chile, TU Dortmund University]
+  scholar: https://scholar.google.com/citations?user=_o3J3_YAAAAJ
+  scopus: https://www.scopus.com/authid/detail.uri?authorId=57206894689
+  uc: https://www.ing.uc.cl/academicos-e-investigadores/nicolas-felipe-gajardo-parra/
   photo: Gajardo_Nicolas.JPG
   info: Assistant Professor
   email: nfgajardo@uc.cl

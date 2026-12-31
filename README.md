@@ -71,6 +71,12 @@ Email and links appear as icons, and long descriptions are shortened behind a "R
 
 People who leave the group move to `_data/alumni.yml`, which takes `name`, `previous`, and optionally `current` and `link`.
 
+### Profile pages of the investigators and search engines
+
+Each principal investigator has a page, `/roberto-canales` and `/nicolas-gajardo-parra`. Everything on it comes from `_data/pis.yml`, `_data/research.yml` and `_data/publications.yml`, so there is nothing to copy by hand. Add a line `orcid: https://orcid.org/...` in `pis.yml` to show the ORCID.
+
+The `title` and `excerpt` at the top of each file in `_pages/` are what Google shows in its results. Keep the excerpt under 160 characters. `sitemap.xml` lists every page except those with `sitemap: false`.
+
 ### Adding a publication
 
 Entries go at the **top** of `_data/publications.yml`, newest first, and `number` counts down to 1 at the bottom. Increment the top number when you add one.

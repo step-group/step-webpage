@@ -31,6 +31,7 @@
 #site-footer a { color: #003c5b; text-decoration: underline; }
 #site-footer li a { color: #00665d; text-decoration: none; }
 #site-footer li a:hover { text-decoration: underline; }
+#site-footer li b a { color: #003c5b; }
 .site-logos { display: flex; align-items: center; gap: 26px; }
 .site-logos img { width: auto; height: 58px; margin: 0; border-radius: 0; }
 .site-logos img + img { height: 66px; }
