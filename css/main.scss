@@ -48,20 +48,6 @@ pubtit {
   max-width: 1200px; /* or 950px */
 }
 
-/* Home, News */
-#newsid p {
-	text-align: left;
-}
-
-#homeidtmp h1 {
-	text-align: center;
-}
-
-#newsid img {
-	margin-top: 6px;
-	margin-bottom: 6px;
-}
-
 /* Team & Publications */
 .image-cropper {
     width: 175px;
@@ -89,10 +75,6 @@ pubtit {
   object-fit: cover;
 }
 
-#gridid img { margin: 16px 22px 6px 0;}
-#homeid img { margin: 0 0 0 0; border-radius:5%; box-shadow: 0px 0px 0px #888888 }
-#picid img { margin: 6px 3px 60px 6px; border-radius:1%; box-shadow: 2px 2px 5px #888888 }
-#gridid .row { margin-bottom: 24px; }
 
 
 /* Grid overrides */
@@ -108,51 +90,6 @@ pubtit {
 	padding-right: 26px;
 }
 
-
-/* Carousel */
-
-.carousel {
-    border-radius: 3px 3px 3px 3px;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    margin-left: 15px;
-    margin-right: 26px;
-}
-
-.item::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6); /* Black with 40% opacity */
-}
-
-.carousel-caption {
-  position: absolute;
-  font-size: 32px;
-  font-weight: 100;
-  left: 50%;
-  right: auto;
-  z-index: 10;
-  top: 50%; 
-  transform: translate(-50%, -50%);
-  width: 75%;
-  color: white; /* Ensure the text is white */
-}
-
-.carousel-indicators {
-  bottom: -10px; /* Adjust this value to move indicators down */
-}
-
-.image-container {
-  display: inline-block;
-}
-
-.carousel-inner .item {
-  text-align: center;
-}
 
 /* Software / Resources */
 

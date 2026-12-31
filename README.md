@@ -16,10 +16,10 @@ The platform has its own documentation: **[`app/README.md`](app/README.md)** (Re
 ```
 _data/          content as YAML — publications, people, news, themes
 _pages/         one file per page; permalink is set in the front matter
-_layouts/       page skeletons (homelay, gridlay, textlay, publications, team, research)
+_layouts/       page skeletons (default, homelay, textlay, publications, team, research)
 _includes/      header, footer, icons
 _sass/, css/    Bootstrap 3 styles
-images/         teampic/, carouselpic/, researchpic/, logopic/, grouppic/
+images/         homepic/ (group photo), teampic/, researchpic/, logopic/
 app/, api/      the lab platform — see their own READMEs
 ```
 
